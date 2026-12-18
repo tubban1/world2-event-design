@@ -1,2 +1,3 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {generateLayout,validateLayout,previewGeometry} from '../public/layout.mjs';import {quote} from '../public/core.mjs';for(let [width,depth] of [[18000,12000],[12000,9000]])test('venue '+width,()=>{let p=generateLayout({width,depth});assert.deepEqual(validateLayout(p),[]);assert.equal(previewGeometry(p).length,quote(p).rows.length);p.points[0].w=width;assert.ok(validateLayout(p).length);assert.notEqual(quote(p).total,0)});
 
+test('brief seat count drives canonical model and BOM',()=>{let p=generateLayout({brief:'50 人发布会'});assert.equal(p.points.filter(o=>o.sku==='CHR').reduce((s,o)=>s+o.count,0),50);assert.throws(()=>generateLayout({brief:'999 人'}))})
