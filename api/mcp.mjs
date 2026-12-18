@@ -1,16 +1,16 @@
 import {interiorBrief,visualParts} from '../public/integrations.mjs';
 import {timingSafeEqual} from 'node:crypto';import {createProject,materials,quote,checkQuote} from '../public/core.mjs';import {generateLayout,validateLayout,previewGeometry} from '../public/layout.mjs';import {recordInspection} from '../public/inspection.mjs';import {makePDF} from '../public/print.mjs';
-const object={type:'object'},project={type:'object',description:'Complete canonical project snapshot'},schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
+const object={type:'object'},project={type:'object',description:'完整的统一项目快照'},schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
 const definitions=[
-['create_project','Create an editable project snapshot',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},tax:{type:'integer'},brief:{type:'string'}}),a=>createProject(a)],
-['generate_layout','Generate a dimensioned event layout',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'}}),a=>generateLayout(a)],
-['validate_layout','Check project geometry and BOM',schema({project},['project']),a=>({errors:validateLayout(a.project)})],
-['render_preview','Get exact geometry for a schematic preview, not photography',schema({project},['project']),a=>({label:'示意',geometry:previewGeometry(a.project),interiorBrief:interiorBrief(a.project),visualSceneParts:visualParts(a.project)})],
-['list_materials','List priced materials derived from points',schema({project},['project']),a=>materials(a.project)],
-['calculate_quote','Calculate exact CNY fen amounts',schema({project},['project']),a=>quote(a.project)],
-['check_quote','Find discrepancies against priced points',schema({project,candidate:object},['project','candidate']),a=>({errors:checkQuote(a.project,a.candidate)})],
-['record_inspection','Return revised project snapshot with confirmed private inspection',schema({project,pointId:{type:'string'},photo:{type:'string'},review:{type:'string',enum:['complete','mismatch','missing','pending']},notes:{type:'string'},confirmed:{type:'boolean'}},['project','pointId','photo','review','confirmed']),a=>recordInspection(a.project,a)],
-['export_print_pdf','Generate vector print file with trim/bleed and material',schema({id:{type:'string'},width:{type:'integer'},height:{type:'integer'},bleed:{type:'integer'},material:{type:'string'},design:{type:'string'},variant:{type:'integer'},image:{type:'string'}},['id','width','height','bleed','material','design']),a=>makePDF(a)]
+['create_project','创建可编辑的活动项目',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},tax:{type:'integer'},brief:{type:'string'}}),a=>createProject(a)],
+['generate_layout','生成带尺寸的活动布置方案',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'}}),a=>generateLayout(a)],
+['validate_layout','校验空间几何及物料清单',schema({project},['project']),a=>({errors:validateLayout(a.project)})],
+['render_preview','生成精确几何示意预览（非实景照片）',schema({project},['project']),a=>({label:'示意',geometry:previewGeometry(a.project),interiorBrief:interiorBrief(a.project),visualSceneParts:visualParts(a.project)})],
+['list_materials','根据点位生成带价格的物料清单',schema({project},['project']),a=>materials(a.project)],
+['calculate_quote','精确计算人民币报价（单位：分）',schema({project},['project']),a=>quote(a.project)],
+['check_quote','核对报价与点位清单的差异',schema({project,candidate:object},['project','candidate']),a=>({errors:checkQuote(a.project,a.candidate)})],
+['record_inspection','保存已确认的项目内部施工验收记录',schema({project,pointId:{type:'string'},photo:{type:'string'},review:{type:'string',enum:['complete','mismatch','missing','pending']},notes:{type:'string'},confirmed:{type:'boolean'}},['project','pointId','photo','review','confirmed']),a=>recordInspection(a.project,a)],
+['export_print_pdf','生成带裁切、出血及材质标注的印刷文件',schema({id:{type:'string'},width:{type:'integer'},height:{type:'integer'},bleed:{type:'integer'},material:{type:'string'},design:{type:'string'},variant:{type:'integer'},image:{type:'string'}},['id','width','height','bleed','material','design']),a=>makePDF(a)]
 ];
 function authorized(header){let t=process.env.EVENT_MCP_TOKEN;if(!t||typeof header!=='string')return false;let got=Buffer.from(header),want=Buffer.from('Bearer '+t);return got.length===want.length&&timingSafeEqual(got,want)}
 function validate(a,s){if(!a||typeof a!=='object'||Array.isArray(a))throw Error('Invalid arguments');for(let k of s.required||[])if(!(k in a))throw Error('Missing '+k);for(let [k,v] of Object.entries(a)){let p=s.properties[k];if(!p)throw Error('Unexpected '+k);if(p.type==='integer'?!Number.isSafeInteger(v):p.type==='array'?!Array.isArray(v):p.type==='object'?(!v||typeof v!=='object'||Array.isArray(v)):typeof v!==p.type)throw Error('Invalid '+k);if(p.enum&&!p.enum.includes(v))throw Error('Invalid '+k)}}
