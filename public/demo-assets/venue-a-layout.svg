@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+<rect width="900" height="660" rx="12" fill="#f4f7fc"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#173055">
+<text x="40" y="44" font-size="23" font-weight="bold">A 会场 · 新品发布会</text>
+<text x="40" y="70" font-size="14">虚构场地 · 比例尺寸图 · 单位毫米</text>
+<rect x="105" y="115" width="690" height="459.99999999999994" fill="#fff" stroke="#476181" stroke-width="2"/>
+<path d="M105 97H795 M105 90v14 M795 90v14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="450" y="87" font-size="16" text-anchor="middle">18000 mm</text>
+<path d="M85 115v459.99999999999994 M78 115h14 M78 575h14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="72" y="345" font-size="16" text-anchor="middle" transform="rotate(-90 72 345)">12000 mm</text>
+<text x="105" y="110" font-size="11">原点 (0,0)</text>
+<rect x="298.2" y="145.66666666666666" width="303.59999999999997" height="101.19999999999999" fill="#a8bfc0" stroke="#223a60" stroke-width="1.3"/>
+    <text x="450" y="196.26666666666665" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P01 舞台</text><rect x="298.2" y="126.5" width="303.59999999999997" height="11.5" fill="#36536e" stroke="#223a60" stroke-width="1.3"/>
+    <text x="450" y="132.25" dominant-baseline="central" text-anchor="middle" font-size="8" fill="#fff">P02 背景屏</text><rect x="139.5" y="281.3666666666667" width="287.5" height="156.39999999999998" fill="#d6c8a8" stroke="#223a60" stroke-width="1.3"/>
+    <text x="283.25" y="359.56666666666666" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P03 观众席</text><rect x="473" y="281.3666666666667" width="287.5" height="156.39999999999998" fill="#d6c8a8" stroke="#223a60" stroke-width="1.3"/>
+    <text x="616.75" y="359.56666666666666" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P04 观众席</text><rect x="124.16666666666666" y="532.8333333333333" width="69" height="23" fill="#c18e64" stroke="#223a60" stroke-width="1.3"/>
+    <text x="158.66666666666666" y="544.3333333333333" dominant-baseline="central" text-anchor="middle" font-size="9.857142857142858" fill="#142642">P05 签到台</text><rect x="726" y="532.8333333333333" width="38.33333333333333" height="15.333333333333332" fill="#e1a355" stroke="#223a60" stroke-width="1.3"/>
+    <text x="745.1666666666666" y="540.4999999999999" dominant-baseline="central" text-anchor="middle" font-size="8" fill="#142642">P06 导视</text>
+<text x="40" y="626" font-size="15">正视平面 · 向右为 X，向下为 Y · 216 ㎡</text>
+</g></svg>

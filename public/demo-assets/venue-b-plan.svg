@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+<rect width="900" height="660" rx="12" fill="#f4f7fc"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#173055">
+<text x="40" y="44" font-size="23" font-weight="bold">B 会场 · 产品展会</text>
+<text x="40" y="70" font-size="14">虚构场地 · 比例尺寸图 · 单位毫米</text>
+<rect x="143.33333333333331" y="115" width="613.3333333333334" height="460" fill="#fff" stroke="#476181" stroke-width="2"/>
+<path d="M143.33333333333331 97H756.6666666666667 M143.33333333333331 90v14 M756.6666666666667 90v14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="450" y="87" font-size="16" text-anchor="middle">12000 mm</text>
+<path d="M123.33333333333331 115v460 M116.33333333333331 115h14 M116.33333333333331 575h14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="110.33333333333331" y="345" font-size="16" text-anchor="middle" transform="rotate(-90 110.33333333333331 345)">9000 mm</text>
+<text x="143.33333333333331" y="110" font-size="11">原点 (0,0)</text>
+<text x="450" y="345" font-size="24" text-anchor="middle" fill="#7d8ea7">空场 · 无固定障碍</text>
+<text x="40" y="626" font-size="15">正视平面 · 向右为 X，向下为 Y · 108 ㎡</text>
+</g></svg>

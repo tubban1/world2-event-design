@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIG · 活动设计智能体现场演示</title>
+<link rel="stylesheet" href="/demo.css">
+<script type="module" src="/demo-page.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand"><span class="logo">W</span>World2 Event · SAIG</div>
+<h1>活动设计智能体 · 现场演示</h1>
+<p class="subhead">26–29 题固定案例，复制提示词给 Agent，逐项核对真实 MCP 输出。</p></div>
+<div class="toplinks"><a href="/">MCP 接入</a><a href="/acceptance/index.html">验收资料</a></div>
+</header>
+<nav aria-label="选择演示订单" role="tablist" id="orders"></nav>
+<section class="prompt">
+<div class="prompt-head"><h2 id="prompt-title">Agent 提示词</h2><button id="copy" type="button">复制提示词</button></div>
+<p id="prompt" class="prompt-text"></p>
+<p class="prompt-foot">素材已随固定演示内置在 MCP 服务中，页面可预览及下载。复制后让 Agent 实际调用工具。</p>
+</section>
+<div id="result"></div>
+<div class="notice">所有场地、施工照片和设计稿均为虚构演示素材。当前页面展示标准答案，Agent 调用后会实时计算并展示实际输出。</div>
+</main>
+<div id="notice" role="status"></div>
+</body>
+</html>

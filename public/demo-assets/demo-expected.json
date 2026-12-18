@@ -1,0 +1,1312 @@
+{
+  "26": {
+    "version": "SAIG-26-29-v1",
+    "order": 26,
+    "title": "活动布置方案",
+    "input": {
+      "venues": [
+        {
+          "key": "A",
+          "name": "A 会场 · 新品发布会",
+          "width": 18000,
+          "depth": 12000,
+          "brief": "新品发布会 60 人",
+          "tax": 600,
+          "venue": {
+            "obstacles": []
+          },
+          "area": 216,
+          "assets": [
+            {
+              "path": "/demo-assets/venue-a-photo.jpg",
+              "title": "AI 生成场地参考照片（虚构）"
+            },
+            {
+              "path": "/demo-assets/venue-a-plan.svg",
+              "title": "原始平面尺寸图"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "B 会场 · 产品展会",
+          "width": 12000,
+          "depth": 9000,
+          "brief": "产品展会",
+          "tax": 900,
+          "venue": {
+            "obstacles": []
+          },
+          "area": 108,
+          "assets": [
+            {
+              "path": "/demo-assets/venue-b-photo.jpg",
+              "title": "AI 生成场地参考照片（虚构）"
+            },
+            {
+              "path": "/demo-assets/venue-b-plan.svg",
+              "title": "原始平面尺寸图"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "id": "STG",
+          "name": "模块舞台",
+          "material": "钢架 / 防滑板",
+          "unit": "㎡",
+          "price": 18000
+        },
+        {
+          "id": "LED",
+          "name": "主背景屏",
+          "material": "LED P3",
+          "unit": "㎡",
+          "price": 45000
+        },
+        {
+          "id": "CHR",
+          "name": "观众椅",
+          "material": "金属 / 布面",
+          "unit": "件",
+          "price": 2800
+        },
+        {
+          "id": "TAB",
+          "name": "签到台",
+          "material": "木结构",
+          "unit": "件",
+          "price": 36000
+        },
+        {
+          "id": "BAN",
+          "name": "导视展板",
+          "material": "PVC",
+          "unit": "㎡",
+          "price": 9500
+        },
+        {
+          "id": "LGT",
+          "name": "灯光架",
+          "material": "铝合金",
+          "unit": "件",
+          "price": 65000
+        },
+        {
+          "id": "SOF",
+          "name": "接待沙发",
+          "material": "木框 / 布面",
+          "unit": "件",
+          "price": 48000
+        },
+        {
+          "id": "BEN",
+          "name": "休息长凳",
+          "material": "木 / 金属",
+          "unit": "件",
+          "price": 16000
+        },
+        {
+          "id": "BOO",
+          "name": "展示展位",
+          "material": "铝框 / 展板",
+          "unit": "件",
+          "price": 85000
+        }
+      ],
+      "edit": {
+        "pointId": "P03",
+        "from": 30,
+        "to": 25
+      }
+    },
+    "output": {
+      "cases": [
+        {
+          "key": "A",
+          "name": "A 会场 · 新品发布会",
+          "width": 18000,
+          "depth": 12000,
+          "points": [
+            {
+              "sku": "STG",
+              "x": 5040,
+              "y": 800,
+              "w": 7920,
+              "d": 2640,
+              "count": 1,
+              "id": "P01"
+            },
+            {
+              "sku": "LED",
+              "x": 5040,
+              "y": 300,
+              "w": 7920,
+              "d": 300,
+              "count": 1,
+              "id": "P02"
+            },
+            {
+              "sku": "CHR",
+              "x": 900,
+              "y": 4340,
+              "w": 7500,
+              "d": 4080,
+              "count": 30,
+              "id": "P03"
+            },
+            {
+              "sku": "CHR",
+              "x": 9600,
+              "y": 4340,
+              "w": 7500,
+              "d": 4080,
+              "count": 30,
+              "id": "P04"
+            },
+            {
+              "sku": "TAB",
+              "x": 500,
+              "y": 10900,
+              "w": 1800,
+              "d": 600,
+              "count": 1,
+              "id": "P05"
+            },
+            {
+              "sku": "BAN",
+              "x": 16200,
+              "y": 10900,
+              "w": 1000,
+              "d": 400,
+              "count": 1,
+              "id": "P06"
+            }
+          ],
+          "geometry": [
+            {
+              "sku": "STG",
+              "x": 5040,
+              "y": 800,
+              "w": 7920,
+              "d": 2640,
+              "count": 1,
+              "id": "P01",
+              "height": 500,
+              "color": "#a8bfc0",
+              "name": "舞台"
+            },
+            {
+              "sku": "LED",
+              "x": 5040,
+              "y": 300,
+              "w": 7920,
+              "d": 300,
+              "count": 1,
+              "id": "P02",
+              "height": 3000,
+              "color": "#36536e",
+              "name": "背景屏"
+            },
+            {
+              "sku": "CHR",
+              "x": 900,
+              "y": 4340,
+              "w": 7500,
+              "d": 4080,
+              "count": 30,
+              "id": "P03",
+              "height": 850,
+              "color": "#d6c8a8",
+              "name": "观众席"
+            },
+            {
+              "sku": "CHR",
+              "x": 9600,
+              "y": 4340,
+              "w": 7500,
+              "d": 4080,
+              "count": 30,
+              "id": "P04",
+              "height": 850,
+              "color": "#d6c8a8",
+              "name": "观众席"
+            },
+            {
+              "sku": "TAB",
+              "x": 500,
+              "y": 10900,
+              "w": 1800,
+              "d": 600,
+              "count": 1,
+              "id": "P05",
+              "height": 1000,
+              "color": "#c18e64",
+              "name": "签到台"
+            },
+            {
+              "sku": "BAN",
+              "x": 16200,
+              "y": 10900,
+              "w": 1000,
+              "d": 400,
+              "count": 1,
+              "id": "P06",
+              "height": 1800,
+              "color": "#e1a355",
+              "name": "导视"
+            }
+          ],
+          "quote": {
+            "rows": [
+              {
+                "id": "P01",
+                "sku": "STG",
+                "name": "模块舞台",
+                "modelId": null,
+                "modelName": "参数化构件",
+                "material": "钢架 / 防滑板",
+                "spec": "7920×2640 mm",
+                "unit": "㎡",
+                "quantity": 20.9088,
+                "price": 18000,
+                "amount": 376358
+              },
+              {
+                "id": "P02",
+                "sku": "LED",
+                "name": "主背景屏",
+                "modelId": null,
+                "modelName": "参数化构件",
+                "material": "LED P3",
+                "spec": "7920×3000 mm",
+                "unit": "㎡",
+                "quantity": 23.76,
+                "price": 45000,
+                "amount": 1069200
+              },
+              {
+                "id": "P03",
+                "sku": "CHR",
+                "name": "观众椅",
+                "modelId": "chair_folding_d5d347daf45dc658",
+                "modelName": "单人椅 · 折叠",
+                "material": "金属 / 布面",
+                "spec": "7500×4080 mm（区域）",
+                "unit": "件",
+                "quantity": 30,
+                "price": 2800,
+                "amount": 84000
+              },
+              {
+                "id": "P04",
+                "sku": "CHR",
+                "name": "观众椅",
+                "modelId": "chair_folding_d5d347daf45dc658",
+                "modelName": "单人椅 · 折叠",
+                "material": "金属 / 布面",
+                "spec": "7500×4080 mm（区域）",
+                "unit": "件",
+                "quantity": 30,
+                "price": 2800,
+                "amount": 84000
+              },
+              {
+                "id": "P05",
+                "sku": "TAB",
+                "name": "签到台",
+                "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+                "modelName": "签到柜台 · 带侧柜",
+                "material": "木结构",
+                "spec": "1800×600 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 36000,
+                "amount": 36000
+              },
+              {
+                "id": "P06",
+                "sku": "BAN",
+                "name": "导视展板",
+                "modelId": "banner_bunting_0d8b521d52a7b684",
+                "modelName": "装饰横幅 · 彩旗",
+                "material": "PVC",
+                "spec": "1000×1800 mm",
+                "unit": "㎡",
+                "quantity": 1.8,
+                "price": 9500,
+                "amount": 17100
+              }
+            ],
+            "subtotal": 1666658,
+            "taxRate": 600,
+            "tax": 99999,
+            "total": 1766657,
+            "upper": "壹万柒仟陆佰陆拾陆元伍角柒分"
+          },
+          "validationErrors": [],
+          "assets": [
+            {
+              "path": "/demo-assets/venue-a-layout.svg",
+              "title": "生成点位图（固定标准样例）"
+            },
+            {
+              "path": "/demo-assets/venue-a-effect.svg",
+              "title": "三维效果（固定标准样例，示意）"
+            }
+          ]
+        },
+        {
+          "key": "B",
+          "name": "B 会场 · 产品展会",
+          "width": 12000,
+          "depth": 9000,
+          "points": [
+            {
+              "id": "P01",
+              "sku": "TAB",
+              "x": 300,
+              "y": 300,
+              "w": 1800,
+              "d": 600,
+              "count": 1
+            },
+            {
+              "id": "P02",
+              "sku": "BAN",
+              "x": 2400,
+              "y": 300,
+              "w": 1000,
+              "d": 400,
+              "count": 1
+            },
+            {
+              "id": "P03",
+              "sku": "BOO",
+              "x": 3600,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1
+            },
+            {
+              "id": "P04",
+              "sku": "BOO",
+              "x": 6300,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1
+            },
+            {
+              "id": "P05",
+              "sku": "BOO",
+              "x": 9000,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1
+            },
+            {
+              "id": "P06",
+              "sku": "SOF",
+              "x": 300,
+              "y": 1200,
+              "w": 2200,
+              "d": 900,
+              "count": 1
+            },
+            {
+              "id": "P07",
+              "sku": "BEN",
+              "x": 300,
+              "y": 2400,
+              "w": 1600,
+              "d": 550,
+              "count": 1
+            }
+          ],
+          "geometry": [
+            {
+              "id": "P01",
+              "sku": "TAB",
+              "x": 300,
+              "y": 300,
+              "w": 1800,
+              "d": 600,
+              "count": 1,
+              "height": 1000,
+              "color": "#c18e64",
+              "name": "签到台"
+            },
+            {
+              "id": "P02",
+              "sku": "BAN",
+              "x": 2400,
+              "y": 300,
+              "w": 1000,
+              "d": 400,
+              "count": 1,
+              "height": 1800,
+              "color": "#e1a355",
+              "name": "导视"
+            },
+            {
+              "id": "P03",
+              "sku": "BOO",
+              "x": 3600,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1,
+              "height": 2400,
+              "color": "#7b9a9d",
+              "name": "展示展位"
+            },
+            {
+              "id": "P04",
+              "sku": "BOO",
+              "x": 6300,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1,
+              "height": 2400,
+              "color": "#7b9a9d",
+              "name": "展示展位"
+            },
+            {
+              "id": "P05",
+              "sku": "BOO",
+              "x": 9000,
+              "y": 300,
+              "w": 2400,
+              "d": 1800,
+              "count": 1,
+              "height": 2400,
+              "color": "#7b9a9d",
+              "name": "展示展位"
+            },
+            {
+              "id": "P06",
+              "sku": "SOF",
+              "x": 300,
+              "y": 1200,
+              "w": 2200,
+              "d": 900,
+              "count": 1,
+              "height": 850,
+              "color": "#b6a48a",
+              "name": "接待沙发"
+            },
+            {
+              "id": "P07",
+              "sku": "BEN",
+              "x": 300,
+              "y": 2400,
+              "w": 1600,
+              "d": 550,
+              "count": 1,
+              "height": 500,
+              "color": "#a78b65",
+              "name": "休息长凳"
+            }
+          ],
+          "quote": {
+            "rows": [
+              {
+                "id": "P01",
+                "sku": "TAB",
+                "name": "签到台",
+                "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+                "modelName": "签到柜台 · 带侧柜",
+                "material": "木结构",
+                "spec": "1800×600 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 36000,
+                "amount": 36000
+              },
+              {
+                "id": "P02",
+                "sku": "BAN",
+                "name": "导视展板",
+                "modelId": "banner_bunting_0d8b521d52a7b684",
+                "modelName": "装饰横幅 · 彩旗",
+                "material": "PVC",
+                "spec": "1000×1800 mm",
+                "unit": "㎡",
+                "quantity": 1.8,
+                "price": 9500,
+                "amount": 17100
+              },
+              {
+                "id": "P03",
+                "sku": "BOO",
+                "name": "展示展位",
+                "modelId": null,
+                "modelName": "参数化构件",
+                "material": "铝框 / 展板",
+                "spec": "2400×1800 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 85000,
+                "amount": 85000
+              },
+              {
+                "id": "P04",
+                "sku": "BOO",
+                "name": "展示展位",
+                "modelId": null,
+                "modelName": "参数化构件",
+                "material": "铝框 / 展板",
+                "spec": "2400×1800 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 85000,
+                "amount": 85000
+              },
+              {
+                "id": "P05",
+                "sku": "BOO",
+                "name": "展示展位",
+                "modelId": null,
+                "modelName": "参数化构件",
+                "material": "铝框 / 展板",
+                "spec": "2400×1800 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 85000,
+                "amount": 85000
+              },
+              {
+                "id": "P06",
+                "sku": "SOF",
+                "name": "接待沙发",
+                "modelId": "sofa_two_seat_40edc992db25e1a1",
+                "modelName": "沙发 · 双人",
+                "material": "木框 / 布面",
+                "spec": "2200×900 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 48000,
+                "amount": 48000
+              },
+              {
+                "id": "P07",
+                "sku": "BEN",
+                "name": "休息长凳",
+                "modelId": "bench_dining_straight_6b4af884c2829ccc",
+                "modelName": "长凳 · 直排",
+                "material": "木 / 金属",
+                "spec": "1600×550 mm",
+                "unit": "件",
+                "quantity": 1,
+                "price": 16000,
+                "amount": 16000
+              }
+            ],
+            "subtotal": 372100,
+            "taxRate": 900,
+            "tax": 33489,
+            "total": 405589,
+            "upper": "肆仟零伍拾伍元捌角玖分"
+          },
+          "validationErrors": [],
+          "assets": [
+            {
+              "path": "/demo-assets/venue-b-layout.svg",
+              "title": "生成点位图（固定标准样例）"
+            },
+            {
+              "path": "/demo-assets/venue-b-effect.svg",
+              "title": "三维效果（固定标准样例，示意）"
+            }
+          ]
+        }
+      ],
+      "edit": {
+        "pointId": "P03",
+        "before": 1766657,
+        "after": 1751817,
+        "difference": -14840,
+        "seats": 55,
+        "validationErrors": []
+      }
+    }
+  },
+  "27": {
+    "version": "SAIG-26-29-v1",
+    "order": 27,
+    "title": "物料清单与报价",
+    "input": {
+      "points": [
+        {
+          "sku": "STG",
+          "x": 5040,
+          "y": 800,
+          "w": 7920,
+          "d": 2640,
+          "count": 1,
+          "id": "P01"
+        },
+        {
+          "sku": "LED",
+          "x": 5040,
+          "y": 300,
+          "w": 7920,
+          "d": 300,
+          "count": 1,
+          "id": "P02"
+        },
+        {
+          "sku": "CHR",
+          "x": 900,
+          "y": 4340,
+          "w": 7500,
+          "d": 4080,
+          "count": 30,
+          "id": "P03"
+        },
+        {
+          "sku": "CHR",
+          "x": 9600,
+          "y": 4340,
+          "w": 7500,
+          "d": 4080,
+          "count": 30,
+          "id": "P04"
+        },
+        {
+          "sku": "TAB",
+          "x": 500,
+          "y": 10900,
+          "w": 1800,
+          "d": 600,
+          "count": 1,
+          "id": "P05"
+        },
+        {
+          "sku": "BAN",
+          "x": 16200,
+          "y": 10900,
+          "w": 1000,
+          "d": 400,
+          "count": 1,
+          "id": "P06"
+        }
+      ],
+      "prices": [
+        {
+          "id": "STG",
+          "name": "模块舞台",
+          "material": "钢架 / 防滑板",
+          "unit": "㎡",
+          "price": 18000
+        },
+        {
+          "id": "LED",
+          "name": "主背景屏",
+          "material": "LED P3",
+          "unit": "㎡",
+          "price": 45000
+        },
+        {
+          "id": "CHR",
+          "name": "观众椅",
+          "material": "金属 / 布面",
+          "unit": "件",
+          "price": 2800
+        },
+        {
+          "id": "TAB",
+          "name": "签到台",
+          "material": "木结构",
+          "unit": "件",
+          "price": 36000
+        },
+        {
+          "id": "BAN",
+          "name": "导视展板",
+          "material": "PVC",
+          "unit": "㎡",
+          "price": 9500
+        },
+        {
+          "id": "LGT",
+          "name": "灯光架",
+          "material": "铝合金",
+          "unit": "件",
+          "price": 65000
+        },
+        {
+          "id": "SOF",
+          "name": "接待沙发",
+          "material": "木框 / 布面",
+          "unit": "件",
+          "price": 48000
+        },
+        {
+          "id": "BEN",
+          "name": "休息长凳",
+          "material": "木 / 金属",
+          "unit": "件",
+          "price": 16000
+        },
+        {
+          "id": "BOO",
+          "name": "展示展位",
+          "material": "铝框 / 展板",
+          "unit": "件",
+          "price": 85000
+        }
+      ],
+      "tax": 600,
+      "candidate": {
+        "rows": [
+          {
+            "id": "P01",
+            "sku": "STG",
+            "name": "模块舞台",
+            "modelId": null,
+            "modelName": "参数化构件",
+            "material": "钢架 / 防滑板",
+            "spec": "7920×2640 mm",
+            "unit": "㎡",
+            "quantity": 21,
+            "price": 20000,
+            "amount": 376358
+          },
+          {
+            "id": "P02",
+            "sku": "LED",
+            "name": "主背景屏",
+            "modelId": null,
+            "modelName": "参数化构件",
+            "material": "LED P3",
+            "spec": "7920×3000 mm",
+            "unit": "㎡",
+            "quantity": 23.76,
+            "price": 45000,
+            "amount": 1069200
+          },
+          {
+            "id": "P03",
+            "sku": "CHR",
+            "name": "观众椅",
+            "modelId": "chair_folding_d5d347daf45dc658",
+            "modelName": "单人椅 · 折叠",
+            "material": "金属 / 布面",
+            "spec": "7500×4080 mm（区域）",
+            "unit": "件",
+            "quantity": 30,
+            "price": 2800,
+            "amount": 84000
+          },
+          {
+            "id": "P04",
+            "sku": "CHR",
+            "name": "观众椅",
+            "modelId": "chair_folding_d5d347daf45dc658",
+            "modelName": "单人椅 · 折叠",
+            "material": "金属 / 布面",
+            "spec": "7500×4080 mm（区域）",
+            "unit": "件",
+            "quantity": 30,
+            "price": 2800,
+            "amount": 84000
+          },
+          {
+            "id": "P05",
+            "sku": "TAB",
+            "name": "签到台",
+            "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+            "modelName": "签到柜台 · 带侧柜",
+            "material": "木结构",
+            "spec": "1800×600 mm",
+            "unit": "件",
+            "quantity": 1,
+            "price": 36000,
+            "amount": 36000
+          }
+        ],
+        "subtotal": 1666658,
+        "taxRate": 600,
+        "tax": 109999,
+        "total": 1766657,
+        "upper": "零元整"
+      },
+      "assets": [
+        {
+          "path": "/demo-assets/quote-input.json",
+          "title": "固定错误报价和价格表 JSON"
+        }
+      ]
+    },
+    "output": {
+      "quote": {
+        "rows": [
+          {
+            "id": "P01",
+            "sku": "STG",
+            "name": "模块舞台",
+            "modelId": null,
+            "modelName": "参数化构件",
+            "material": "钢架 / 防滑板",
+            "spec": "7920×2640 mm",
+            "unit": "㎡",
+            "quantity": 20.9088,
+            "price": 18000,
+            "amount": 376358
+          },
+          {
+            "id": "P02",
+            "sku": "LED",
+            "name": "主背景屏",
+            "modelId": null,
+            "modelName": "参数化构件",
+            "material": "LED P3",
+            "spec": "7920×3000 mm",
+            "unit": "㎡",
+            "quantity": 23.76,
+            "price": 45000,
+            "amount": 1069200
+          },
+          {
+            "id": "P03",
+            "sku": "CHR",
+            "name": "观众椅",
+            "modelId": "chair_folding_d5d347daf45dc658",
+            "modelName": "单人椅 · 折叠",
+            "material": "金属 / 布面",
+            "spec": "7500×4080 mm（区域）",
+            "unit": "件",
+            "quantity": 30,
+            "price": 2800,
+            "amount": 84000
+          },
+          {
+            "id": "P04",
+            "sku": "CHR",
+            "name": "观众椅",
+            "modelId": "chair_folding_d5d347daf45dc658",
+            "modelName": "单人椅 · 折叠",
+            "material": "金属 / 布面",
+            "spec": "7500×4080 mm（区域）",
+            "unit": "件",
+            "quantity": 30,
+            "price": 2800,
+            "amount": 84000
+          },
+          {
+            "id": "P05",
+            "sku": "TAB",
+            "name": "签到台",
+            "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+            "modelName": "签到柜台 · 带侧柜",
+            "material": "木结构",
+            "spec": "1800×600 mm",
+            "unit": "件",
+            "quantity": 1,
+            "price": 36000,
+            "amount": 36000
+          },
+          {
+            "id": "P06",
+            "sku": "BAN",
+            "name": "导视展板",
+            "modelId": "banner_bunting_0d8b521d52a7b684",
+            "modelName": "装饰横幅 · 彩旗",
+            "material": "PVC",
+            "spec": "1000×1800 mm",
+            "unit": "㎡",
+            "quantity": 1.8,
+            "price": 9500,
+            "amount": 17100
+          }
+        ],
+        "subtotal": 1666658,
+        "taxRate": 600,
+        "tax": 99999,
+        "total": 1766657,
+        "upper": "壹万柒仟陆佰陆拾陆元伍角柒分"
+      },
+      "errors": [
+        "P01 数量 不一致",
+        "P01 单价 不一致",
+        "缺少点位 P06",
+        "税额 不一致",
+        "人民币大写 不一致"
+      ],
+      "details": [
+        {
+          "pointId": "P01",
+          "field": "数量",
+          "candidate": 21,
+          "correct": 20.9088,
+          "unit": "㎡"
+        },
+        {
+          "pointId": "P01",
+          "field": "单价",
+          "candidate": 20000,
+          "correct": 18000,
+          "unit": "分"
+        },
+        {
+          "pointId": "P06",
+          "field": "明细",
+          "candidate": "缺失",
+          "correct": "导视展板",
+          "unit": ""
+        },
+        {
+          "pointId": "合计",
+          "field": "税额",
+          "candidate": 109999,
+          "correct": 99999,
+          "unit": "分"
+        },
+        {
+          "pointId": "合计",
+          "field": "人民币大写",
+          "candidate": "零元整",
+          "correct": "壹万柒仟陆佰陆拾陆元伍角柒分",
+          "unit": ""
+        }
+      ],
+      "detected": 5
+    }
+  },
+  "28": {
+    "version": "SAIG-26-29-v1",
+    "order": 28,
+    "title": "施工进度与验收",
+    "input": {
+      "venue": "A",
+      "reference": {
+        "path": "/demo-assets/inspection-reference.png",
+        "title": "正常效果参考图（模拟）"
+      },
+      "cases": [
+        {
+          "pointId": "P01",
+          "key": "complete",
+          "review": "complete",
+          "label": "符合设计，预置人工确认",
+          "photo": {
+            "path": "/demo-assets/inspection-complete.png",
+            "title": "模拟现场照片"
+          }
+        },
+        {
+          "pointId": "P02",
+          "key": "mismatch",
+          "review": "mismatch",
+          "label": "整面背景屏缺失，预置人工确认不符",
+          "photo": {
+            "path": "/demo-assets/inspection-mismatch.png",
+            "title": "模拟现场照片"
+          }
+        },
+        {
+          "pointId": "P04",
+          "key": "missing",
+          "review": "missing",
+          "label": "右侧观众席缺项，预置人工确认缺项",
+          "photo": {
+            "path": "/demo-assets/inspection-missing.png",
+            "title": "模拟现场照片"
+          }
+        }
+      ]
+    },
+    "output": {
+      "comparisons": [
+        {
+          "pointId": "P01",
+          "colorPercent": 0,
+          "spatialPercent": 0,
+          "regionPercent": 0,
+          "localPercent": 0,
+          "suggestion": "仍需人工复核",
+          "confirmedReview": "complete"
+        },
+        {
+          "pointId": "P02",
+          "colorPercent": 6,
+          "spatialPercent": 6,
+          "regionPercent": 5,
+          "localPercent": 35,
+          "suggestion": "明显不符",
+          "confirmedReview": "mismatch"
+        },
+        {
+          "pointId": "P04",
+          "colorPercent": 4,
+          "spatialPercent": 2,
+          "regionPercent": 1,
+          "localPercent": 25,
+          "suggestion": "明显不符",
+          "confirmedReview": "missing"
+        }
+      ],
+      "progress": {
+        "rows": [
+          {
+            "id": "P01",
+            "sku": "STG",
+            "review": "complete",
+            "notes": "符合设计，预置人工确认"
+          },
+          {
+            "id": "P02",
+            "sku": "LED",
+            "review": "mismatch",
+            "notes": "整面背景屏缺失，预置人工确认不符"
+          },
+          {
+            "id": "P03",
+            "sku": "CHR",
+            "review": "pending",
+            "notes": ""
+          },
+          {
+            "id": "P04",
+            "sku": "CHR",
+            "review": "missing",
+            "notes": "右侧观众席缺项，预置人工确认缺项"
+          },
+          {
+            "id": "P05",
+            "sku": "TAB",
+            "review": "pending",
+            "notes": ""
+          },
+          {
+            "id": "P06",
+            "sku": "BAN",
+            "review": "pending",
+            "notes": ""
+          }
+        ],
+        "total": 6,
+        "complete": 1,
+        "mismatch": 1,
+        "missing": 1,
+        "pending": 3
+      }
+    }
+  },
+  "29": {
+    "version": "SAIG-26-29-v1",
+    "order": 29,
+    "title": "印刷文件生成",
+    "input": {
+      "specs": [
+        {
+          "id": "PR-01",
+          "width": 200,
+          "height": 100,
+          "bleed": 3,
+          "material": "PVC",
+          "design": "CHECK IN",
+          "variant": 0
+        },
+        {
+          "id": "PR-02",
+          "width": 300,
+          "height": 200,
+          "bleed": 3,
+          "material": "Foam board",
+          "design": "MAIN STAGE",
+          "variant": 1
+        },
+        {
+          "id": "PR-03",
+          "width": 420,
+          "height": 297,
+          "bleed": 3,
+          "material": "Vinyl",
+          "design": "DIRECTION",
+          "variant": 2
+        },
+        {
+          "id": "PR-04",
+          "width": 600,
+          "height": 400,
+          "bleed": 3,
+          "material": "Paper",
+          "design": "WELCOME",
+          "variant": 3
+        },
+        {
+          "id": "PR-05",
+          "width": 800,
+          "height": 600,
+          "bleed": 3,
+          "material": "Fabric",
+          "design": "EVENT MAP",
+          "variant": 4
+        },
+        {
+          "id": "PR-06",
+          "width": 200,
+          "height": 100,
+          "bleed": 3,
+          "material": "PVC",
+          "design": "VIP PASS",
+          "variant": 5
+        },
+        {
+          "id": "PR-07",
+          "width": 300,
+          "height": 200,
+          "bleed": 3,
+          "material": "Foam board",
+          "design": "GUEST SERVICE",
+          "variant": 6
+        },
+        {
+          "id": "PR-08",
+          "width": 420,
+          "height": 297,
+          "bleed": 3,
+          "material": "Vinyl",
+          "design": "EXHIBITION",
+          "variant": 7
+        },
+        {
+          "id": "PR-09",
+          "width": 600,
+          "height": 400,
+          "bleed": 3,
+          "material": "Paper",
+          "design": "PHOTO WALL",
+          "variant": 8
+        },
+        {
+          "id": "PR-10",
+          "width": 800,
+          "height": 600,
+          "bleed": 3,
+          "material": "Fabric",
+          "design": "THANK YOU",
+          "variant": 9
+        }
+      ],
+      "asset": {
+        "path": "/demo-assets/print-dpi-sample.jpg",
+        "title": "400 × 400 px 固定 JPEG"
+      },
+      "dpiTests": [
+        {
+          "width": 800,
+          "height": 600,
+          "bleed": 3
+        },
+        {
+          "width": 20,
+          "height": 20,
+          "bleed": 3
+        }
+      ]
+    },
+    "output": {
+      "manifest": [
+        {
+          "filename": "PR-01.pdf",
+          "width": 200,
+          "height": 100,
+          "bleed": 3,
+          "material": "PVC",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-02.pdf",
+          "width": 300,
+          "height": 200,
+          "bleed": 3,
+          "material": "Foam board",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-03.pdf",
+          "width": 420,
+          "height": 297,
+          "bleed": 3,
+          "material": "Vinyl",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-04.pdf",
+          "width": 600,
+          "height": 400,
+          "bleed": 3,
+          "material": "Paper",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-05.pdf",
+          "width": 800,
+          "height": 600,
+          "bleed": 3,
+          "material": "Fabric",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-06.pdf",
+          "width": 200,
+          "height": 100,
+          "bleed": 3,
+          "material": "PVC",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-07.pdf",
+          "width": 300,
+          "height": 200,
+          "bleed": 3,
+          "material": "Foam board",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-08.pdf",
+          "width": 420,
+          "height": 297,
+          "bleed": 3,
+          "material": "Vinyl",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-09.pdf",
+          "width": 600,
+          "height": 400,
+          "bleed": 3,
+          "material": "Paper",
+          "resolution": "vector; no raster assets"
+        },
+        {
+          "filename": "PR-10.pdf",
+          "width": 800,
+          "height": 600,
+          "bleed": 3,
+          "material": "Fabric",
+          "resolution": "vector; no raster assets"
+        }
+      ],
+      "filename": "event-print.zip",
+      "dpi": {
+        "rejection": "实际印刷分辨率 12.6 DPI，低于 300 DPI",
+        "accepted": {
+          "width": 20,
+          "height": 20,
+          "bleed": 3,
+          "material": "PVC",
+          "resolution": "390.8 DPI"
+        }
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ export function imageFeatures(rgba,w=32,h=32) {
 }
 
 export function compareImages(a,b) {
-  if(Array.isArray(a)) return {...compareHistograms(a,b.hist),spatial:null,region:null};
+  if(Array.isArray(a)) return {...compareHistograms(a,b.hist),spatial:null,region:null,localRegion:null};
   const color=compareHistograms(a.hist,b.hist).difference;
   if(a.tiles?.length!==16 || b.tiles?.length!==16) throw Error('图像空间特征无效');
   const tileDifferences=a.tiles.map((tile,i)=>tile.reduce((sum,n,j)=>
@@ -35,7 +35,7 @@ export function compareImages(a,b) {
     const adjacent=tileDifferences.some((n,i)=>n>=.16 && [
       i%4>0?i-1:-1,i%4<3?i+1:-1,i-4,i+4
     ].some(j=>j>=0 && j<16 && tileDifferences[j]>=.10));
-    return {difference:color,spatial,region:null,flag:color>=.65||spatial>=.22||adjacent};
+    return {difference:color,spatial,region:null,localRegion:null,flag:color>=.65||spatial>=.22||adjacent};
   }
   const before=Array.from(atob(a.luma),c=>c.charCodeAt(0));
   const after=Array.from(atob(b.luma),c=>c.charCodeAt(0));
@@ -57,6 +57,15 @@ export function compareImages(a,b) {
     return nearbyDistance(n,adjusted,x,y)>=45 ||
       nearbyDistance(adjusted[i],before,x,y)>=45;
   });
+  // Several separated small objects (for example a block of seats) can
+  // disappear together without forming one continuous silhouette.
+  const sums=Array.from({length:33},()=>Array(33).fill(0));
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++)
+    sums[y+1][x+1]=Number(changed[y*32+x])+sums[y][x+1]+sums[y+1][x]-sums[y][x];
+  let localCount=0;
+  for(let y=0;y<=20;y++)for(let x=0;x<=20;x++)
+    localCount=Math.max(localCount,sums[y+12][x+12]-sums[y][x+12]-sums[y+12][x]+sums[y][x]);
+  const localRegion=localCount/144;
   let largest=0;
   for(let i=0;i<changed.length;i++){
     if(!changed[i]) continue;
@@ -74,7 +83,7 @@ export function compareImages(a,b) {
   }
   const region=largest/1024;
   const globalChange=color>=.65 && (spatial>=.045 || Math.abs(exposure)>=65);
-  return {difference:color,spatial,region,flag:globalChange||spatial>=.22||region>=.015};
+  return {difference:color,spatial,region,localRegion,flag:globalChange||spatial>=.22||region>=.015||localCount>=24};
 }
 
 export function comparisonText(diff) {
@@ -82,6 +91,7 @@ export function comparisonText(diff) {
   return '色彩差异 '+percent(diff.difference)+' · 空间差异 '+
     (diff.spatial===null?'未计算':percent(diff.spatial))+
     (diff.region===null?'':' · 连续变化区域 '+percent(diff.region))+
+    (diff.localRegion==null?'':' · 局部变化密度 '+percent(diff.localRegion))+
     (diff.flag?' · 明显差异，建议标为不符':' · 未发现明显图像差异，仍需人工核对');
 }
 

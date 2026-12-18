@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660">
+<rect width="900" height="660" rx="12" fill="#f4f7fc"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" fill="#173055">
+<text x="40" y="44" font-size="23" font-weight="bold">B 会场 · 产品展会</text>
+<text x="40" y="70" font-size="14">虚构场地 · 比例尺寸图 · 单位毫米</text>
+<rect x="143.33333333333331" y="115" width="613.3333333333334" height="460" fill="#fff" stroke="#476181" stroke-width="2"/>
+<path d="M143.33333333333331 97H756.6666666666667 M143.33333333333331 90v14 M756.6666666666667 90v14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="450" y="87" font-size="16" text-anchor="middle">12000 mm</text>
+<path d="M123.33333333333331 115v460 M116.33333333333331 115h14 M116.33333333333331 575h14" stroke="#476181" fill="none" stroke-width="1.4"/>
+<text x="110.33333333333331" y="345" font-size="16" text-anchor="middle" transform="rotate(-90 110.33333333333331 345)">9000 mm</text>
+<text x="143.33333333333331" y="110" font-size="11">原点 (0,0)</text>
+<rect x="158.66666666666666" y="130.33333333333334" width="92" height="30.666666666666668" fill="#c18e64" stroke="#223a60" stroke-width="1.3"/>
+    <text x="204.66666666666666" y="145.66666666666669" dominant-baseline="central" text-anchor="middle" font-size="13.142857142857142" fill="#142642">P01 签到台</text><rect x="266" y="130.33333333333334" width="51.111111111111114" height="20.444444444444446" fill="#e1a355" stroke="#223a60" stroke-width="1.3"/>
+    <text x="291.55555555555554" y="140.55555555555557" dominant-baseline="central" text-anchor="middle" font-size="8" fill="#142642">P02 导视</text><rect x="327.3333333333333" y="130.33333333333334" width="122.66666666666667" height="92" fill="#7b9a9d" stroke="#223a60" stroke-width="1.3"/>
+    <text x="388.66666666666663" y="176.33333333333334" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P03 展示展位</text><rect x="465.3333333333333" y="130.33333333333334" width="122.66666666666667" height="92" fill="#7b9a9d" stroke="#223a60" stroke-width="1.3"/>
+    <text x="526.6666666666666" y="176.33333333333334" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P04 展示展位</text><rect x="603.3333333333333" y="130.33333333333334" width="122.66666666666667" height="92" fill="#7b9a9d" stroke="#223a60" stroke-width="1.3"/>
+    <text x="664.6666666666666" y="176.33333333333334" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P05 展示展位</text><rect x="158.66666666666666" y="176.33333333333334" width="112.44444444444446" height="46" fill="#b6a48a" stroke="#223a60" stroke-width="1.3"/>
+    <text x="214.88888888888889" y="199.33333333333334" dominant-baseline="central" text-anchor="middle" font-size="15" fill="#142642">P06 接待沙发</text><rect x="158.66666666666666" y="237.66666666666669" width="81.77777777777779" height="28.111111111111114" fill="#a78b65" stroke="#223a60" stroke-width="1.3"/>
+    <text x="199.55555555555554" y="251.72222222222223" dominant-baseline="central" text-anchor="middle" font-size="11.682539682539684" fill="#142642">P07 休息长凳</text>
+<text x="40" y="626" font-size="15">正视平面 · 向右为 X，向下为 Y · 108 ㎡</text>
+</g></svg>

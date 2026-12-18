@@ -33,3 +33,5 @@ article{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
 article button{grid-area:1/2/3;align-self:start}
 .examples{margin-top:24px}
 }
+
+.demo-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eaf0ff;border:1px solid #c4d4ff;border-radius:14px;padding:18px 22px;margin-top:24px}.demo-entry p{font-size:14px;color:#4a5f8a}.demo-entry a{font-size:15px;font-weight:650;color:#234ecb;white-space:nowrap;text-decoration:none}.demo-entry a:hover{text-decoration:underline}@media(max-width:520px){.demo-entry{align-items:flex-start;flex-direction:column;padding:16px}}
