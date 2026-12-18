@@ -1,0 +1,1 @@
+export default function handler(req,res){res.setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify({status:'ok',service:'world2-event-design',version:'0.1.0'}))}
