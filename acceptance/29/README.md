@@ -1,6 +1,6 @@
 # #29 一键生成印刷文件 — 一页说明
 入口：https://event.world2.co/?view=print
-一键生成 ZIP（10 个虚构原创矢量示例设计及尺寸、预检清单），可导入 1–30 项 JSON 尺寸表，每项可含 JPEG；毫米输入，PDF 中含 MediaBox、TrimBox、BleedBox、裁切线、材质、编号。可上传 JPEG 原稿，按出血覆盖裁剪，低于 300 DPI 拒绝；仅限灰阶/RGB JPEG，不支持 PDF/AI/PSD、CMYK 或印厂 ICC/PDF-X 流程。材质须英文标注，中文文字请在原稿中转为 JPEG；未嵌入字体，不是 PDF/X 或 CMYK 印厂认证。
+一键生成 ZIP（10 个虚构原创活动标识矢量示例、尺寸及预检清单），可导入 1–30 项 JSON 尺寸表，每项可含 JPEG；MCP 可通过 export_print_batch 一键生成和下载十项示例，也可输入自定义尺寸表。大稿件请用网页工具本地处理。毫米输入，PDF 中含 MediaBox、TrimBox、BleedBox、裁切线、材质、编号。可上传 JPEG 原稿，按出血覆盖裁剪，低于 300 DPI 拒绝；仅限灰阶/RGB JPEG，不支持 PDF/AI/PSD、CMYK 或印厂 ICC/PDF-X 流程。材质须英文标注，中文文字请在原稿中转为 JPEG；未嵌入字体，不是 PDF/X 或 CMYK 印厂认证。
 ## 验收矩阵
 - 10 个尺寸出血（40）：PDFKit 独立真实打开、尺寸验证 10/10 PASS。
 - 标注命名（25）：10 个编号文件与材质/裁切线 PASS。

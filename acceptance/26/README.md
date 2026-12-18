@@ -14,3 +14,5 @@ samples/ 两份 JSON；screenshots/ 五张真实截图；interior-18000.json、i
 
 
 P1 证据：house-12000.json（真实 HOUSE 只读验证摘录），expo-effect.png（浏览器导出），samples/exhibition.json（可编辑方案），screenshots/11–13（HOUSE、展览、BOM）。复杂 HOUSE 不支持，明确拒绝，不简化；需人工确认测量、疏散与安全。
+
+新版 MCP App 增加独立的活动三维几何示意图及 SVG 下载，平面图、空间示意和报价来自同一项目。Agent 支持图像输入时可先理解用户提供的平面图、照片与图上标明的尺寸，再使用尺寸数据调用布局工具。图上尺寸不明确时需向用户确认。网页工作台保留更完整的真实模型效果。

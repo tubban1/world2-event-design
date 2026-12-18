@@ -3,11 +3,11 @@
 ## 使用
 https://event.world2.co/
 
-首页提供可复制的安装及试用提示词和四类示例。客户端需要支持远程 MCP（Streamable HTTP）和 Bearer 授权。客户端无法自行安装时，按提示在客户端配置服务地址和密钥。仅支持工具的客户端也可以读取文本结果。支持 MCP Apps 的客户端可打开中文工作台，查看平面图、编辑点位、核算报价、查看施工进度和下载印刷文件。点位修改先在工作台生效，需要跨会话使用时请显式保存云端版本并重新读取。
+首页提供可复制的安装及试用提示词和四类示例。客户端需要支持远程 MCP（Streamable HTTP）和 Bearer 授权。客户端无法自行安装时，按提示在客户端配置服务地址和密钥。仅支持工具的客户端也可以读取文本结果。支持 MCP Apps 的客户端可打开中文工作台，查看及下载三维几何示意图、编辑点位和报价、校对报价、上传同角度参考图和现场照片打卡、下载进度与批量印刷文件。大图片稿件可使用网页工作台在本机处理。点位修改先在工作台生效，需要跨会话使用时请显式保存云端版本并重新读取。
 
 独立浏览器工作台入口为 `/workspace.html`，原有 `/?view=layout` 等验收链接仍可使用。
 Node 22: npm test；npm run build；npm run dev（127.0.0.1:4179）。
-MCP /mcp：Streamable HTTP 单次 JSON 响应，13 个工具；工具执行必须提供当前项目专用 Bearer token，初始化与工具发现开放。云存档使用 save_project(project, expectedRevision)，新项目传 0，后续使用 load_project 返回的 persistedRevision；设计版本与存档版本独立。显式云保存包含项目内照片。未经授权无法读取；本地模式不自动上传。请勿把 token 放在公开文档或 URL。
+MCP /mcp：Streamable HTTP 单次 JSON 响应，14 个工具；工具执行必须提供当前项目专用 Bearer token，初始化与工具发现开放。云存档使用 save_project(project, expectedRevision)，新项目传 0，后续使用 load_project 返回的 persistedRevision；设计版本与存档版本独立。显式云保存包含项目内照片。未经授权无法读取；本地模式不自动上传。请勿把 token 放在公开文档或 URL。
 ## 独立订单
 - [27](acceptance/27/README.md) 物料报价
 - [26](acceptance/26/README.md) 布置设计

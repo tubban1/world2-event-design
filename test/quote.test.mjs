@@ -6,3 +6,13 @@ test('round half-cent',()=>{let x=createProject({tax:500,points:[{id:'P1',sku:'C
 test('upper examples',()=>{for(const [n,s] of [[0,'零元整'],[100,'壹元整'],[101,'壹元零壹分'],[1000100,'壹万零壹元整'],[100100,'壹仟零壹元整'],[1947695,'壹万玖仟肆佰柒拾陆元玖角伍分'],[100000100,'壹佰万零壹元整']])assert.equal(upper(n),s)});
 test('reject negative / duplicate',()=>{assert.throws(()=>quote({...p,tax:-1}));assert.throws(()=>quote({...p,points:[p.points[0],p.points[0]]}))});
 
+
+test('quote audit detects material, name, unit and invalid rows',()=>{
+ const candidate=quote(p)
+ candidate.rows[0].material='错误材质'
+ candidate.rows[1].name='错误物料'
+ candidate.rows[1].unit='㎡'
+ candidate.rows.push(null)
+ const errors=checkQuote(p,candidate)
+ for(const label of ['材质','物料名称','计价单位','第 3 行']) assert(errors.some(error=>error.includes(label)))
+})
