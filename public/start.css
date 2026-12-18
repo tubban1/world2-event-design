@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#17223c;font:16px/1.75 system-ui,sans-serif}
+main{width:min(880px,92%);margin:44px auto 70px}
+header,strong,.install div,button,article{display:flex;align-items:center}
+header,.install div{justify-content:space-between}
+header{margin-bottom:28px}
+strong{font-size:19px;gap:9px;letter-spacing:-.5px}
+#stage{width:32%}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1px;line-height:1.25;margin:22px 0 9px}
+header p{color:#58667f}
+h2{font-size:20px}
+h3{font-size:16px;flex:none}
+section{background:white;border:1px solid #dee4ef;border-radius:18px;box-shadow:0 4px 14px #12296304}
+.install{padding:22px 28px 26px;border-color:#c3d2ff;box-shadow:0 5px 20px #3455af09}
+.install p{margin-top:14px;color:#354361;overflow-wrap:anywhere}
+b{color:#234ecb;font-weight:550;user-select:all}
+button{background:#315bec;border:0;color:white;gap:8px;font:600 15px system-ui;padding:12px 18px;border-radius:10px;cursor:pointer;flex:none}
+button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none}
+button:hover{background:#2146c9}
+.examples{margin:32px 0 14px}
+article{padding:19px 26px;gap:25px}
+article+article{border-top:1px solid #e8edf5}
+article p{font-size:15px;color:#495773;flex:1}
+article button{color:#4662a3;background:#f2f5fc;padding:11px}
+article button:hover{background:#dce6ff}
+[role=status]:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#182743;color:white;padding:9px 18px;border-radius:12px;width:max-content;max-width:90%}
+@media(max-width:670px){
+main{margin-top:24px}#stage{display:none}header p{font-size:14px}
+.install,article{padding:17px}.install p{font-size:15px}
+button{padding:11px 13px;font-size:14px}
+article{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+article button{grid-area:1/2/3;align-self:start}
+.examples{margin-top:24px}
+}

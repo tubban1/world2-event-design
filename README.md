@@ -2,6 +2,10 @@
 活动布置、报价、施工验收及印刷文件。虚构比赛示例，项目可在浏览器编辑、导入导出，也可通过项目专用授权令牌显式保存至 Neon。
 ## 使用
 https://event.world2.co/
+
+首页提供可复制的安装及试用提示词和四类示例。客户端需要支持远程 MCP（Streamable HTTP）和 Bearer 授权。客户端无法自行安装时，按提示在客户端配置服务地址和密钥。仅支持工具的客户端也可以读取文本结果。支持 MCP Apps 的客户端可打开中文工作台，查看平面图、编辑点位、核算报价、查看施工进度和下载印刷文件。点位修改先在工作台生效，需要跨会话使用时请显式保存云端版本并重新读取。
+
+独立浏览器工作台入口为 `/workspace.html`，原有 `/?view=layout` 等验收链接仍可使用。
 Node 22: npm test；npm run build；npm run dev（127.0.0.1:4179）。
 MCP /mcp：Streamable HTTP 单次 JSON 响应，13 个工具；工具执行必须提供当前项目专用 Bearer token，初始化与工具发现开放。云存档使用 save_project(project, expectedRevision)，新项目传 0，后续使用 load_project 返回的 persistedRevision；设计版本与存档版本独立。显式云保存包含项目内照片。未经授权无法读取；本地模式不自动上传。请勿把 token 放在公开文档或 URL。
 ## 独立订单
@@ -10,7 +14,8 @@ MCP /mcp：Streamable HTTP 单次 JSON 响应，13 个工具；工具执行必�
 - [28](acceptance/28/README.md) 施工验收
 - [29](acceptance/29/README.md) 印刷
 ## 复验
-npm test（26 项）；node scripts/samples.mjs；swift scripts/verify-pdf.swift（macOS PDFKit）。浏览器验收在 Mac 使用已安装 Chrome 与 playwright-core：可安装 playwright-core 后 node scripts/browser-acceptance.mjs，或使用已存在的 sibling 依赖。证据是本地真实浏览器截图，不是模拟 UI。
+npm test；node scripts/samples.mjs；swift scripts/verify-pdf.swift（macOS PDFKit）。浏览器验收在 Mac 使用已安装 Chrome 与 playwright-core：可安装 playwright-core 后 node scripts/browser-acceptance.mjs，或使用已存在的 sibling 依赖。证据是本地真实浏览器截图，不是模拟 UI。
+运行 `node scripts/mcp-ui-acceptance.mjs` 在本机启动临时服务，用 Chrome 模拟 MCP Apps 宿主并调用真实 HTTP 接口。测试使用临时凭证，禁用数据库连接，截图写到 /tmp/event-*.png。
 ## 范围
 本版为独立可跑 MVP。空间规则生成，不是通用自然语言设计模型，不自动识别图纸；Web 三维视图接入已核验的 Interior GLB，舞台、屏幕和灯光架采用参数化示意构件；MCP 提供相同点位和模型引用，内嵌工作台暂为二维编辑。现场照片的局部色彩比较不等同于可靠视觉识别；所有现场安全和设计质量须人工验收。参赛复用许可待主办方确认。
 

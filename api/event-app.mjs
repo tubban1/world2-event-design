@@ -1,5 +1,74 @@
-export const appUri='ui://event/workspace.html';
-export const appMime='text/html;profile=mcp-app';
-export const eventApp=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px system-ui;margin:16px;color:#26343a;background:#fafafa}h1{font-size:22px}section{padding:16px;border:1px solid #ddd;border-radius:12px;background:white;margin:12px 0}svg{width:100%;max-height:340px;background:#edf1f0}label{display:inline-grid;gap:4px;margin:5px}input{width:85px;padding:8px}button{padding:9px;border:1px solid #bbb;border-radius:7px;background:white}table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;border-bottom:1px solid #ddd}#total{font-size:24px;font-weight:700}</style><h1>活动设计工作台</h1><p id="status" role="status">等待活动项目数据…</p><section id="editor" hidden><h2>平面点位图 · 示意</h2><svg id="plan" role="img" aria-label="活动平面点位图"></svg><label>点位<select id="point"></select></label><div id="fields"></div><button id="apply">应用修改并核算报价</button><button id="save">保存云端版本</button><p id="error" role="alert"></p></section><section><h2>物料与报价</h2><div id="total">—</div><p id="upper"></p><table><thead><tr><th>物料</th><th>数量</th><th>金额（元）</th></tr></thead><tbody id="rows"></tbody></table></section><script>
-const el=id=>document.getElementById(id),pending=new Map();let seq=1,project=null,busy=false,savedRevision=0;const send=(method,params,id)=>parent.postMessage({jsonrpc:'2.0',method,params,...(id?{id}:{})},'*');function rpc(name,args){return new Promise((resolve,reject)=>{let id=++seq;let timer=setTimeout(()=>{pending.delete(id);reject(Error('请求超时'))},15000);pending.set(id,m=>{clearTimeout(timer);if(m.error||m.result?.isError)reject(Error(m.error?.message||m.result?.content?.[0]?.text||'调用失败'));else resolve(m.result?.structuredContent||JSON.parse(m.result.content[0].text))});send('tools/call',{name,arguments:args},id)})}const names={STG:'舞台',LED:'背景屏',CHR:'观众席',TAB:'签到台',BAN:'导视',LGT:'灯光架'},colors={STG:'#9bbeb9',LED:'#526b83',CHR:'#d9c7a0',TAB:'#c69470',BAN:'#dfaa62',LGT:'#9ba9c6'};function draw(){el('editor').hidden=false;el('status').textContent=project.name+' · '+project.width/1000+' × '+project.depth/1000+' 米';let svg=el('plan');svg.setAttribute('viewBox','0 0 '+project.width+' '+project.depth);svg.replaceChildren();let sel=el('point'),old=sel.value;sel.replaceChildren();for(let p of project.points){let o=document.createElement('option');o.value=p.id;o.textContent=p.id+' '+(names[p.sku]||p.sku);sel.append(o);let r=document.createElementNS('http://www.w3.org/2000/svg','rect');for(let [k,v] of Object.entries({x:p.x,y:p.y,width:p.w,height:p.d,fill:colors[p.sku]||'#aaa',stroke:'#fff','stroke-width':30}))r.setAttribute(k,v);r.addEventListener('click',()=>{sel.value=p.id;fields()});svg.append(r);let t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',p.x+p.w/2);t.setAttribute('y',p.y+p.d/2);t.setAttribute('font-size',Math.max(project.width/45,180));t.setAttribute('text-anchor','middle');t.setAttribute('pointer-events','none');t.textContent=p.id;svg.append(t)}if(project.points.some(p=>p.id===old))sel.value=old;fields()}function fields(){let p=project?.points.find(p=>p.id===el('point').value);el('fields').replaceChildren();if(!p)return;for(let [k,label] of Object.entries({x:'横坐标 mm',y:'纵坐标 mm',w:'宽 mm',d:'深 mm',count:'数量'})){let l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type='number';i.step=1;i.min=k==='x'||k==='y'?0:1;i.value=p[k];i.id='field-'+k;l.append(i);el('fields').append(l)}}function quote(q){el('total').textContent='¥ '+(q.total/100).toFixed(2);el('upper').textContent=q.upper||'';el('rows').replaceChildren();for(let r of q.rows||[]){let tr=document.createElement('tr');for(let v of [r.name+(r.modelName?' · '+r.modelName:''),r.quantity+' '+r.unit,(r.amount/100).toFixed(2)]){let td=document.createElement('td');td.textContent=v;tr.append(td)}el('rows').append(tr)}}async function show(r){let d=r?.structuredContent;if(!d)return;if(d.total!==undefined){quote(d);return}if(!Array.isArray(d.points))return;project=d;savedRevision=d.persistedRevision||0;draw();try{quote(await rpc('calculate_quote',{project}))}catch(e){el('error').textContent=e.message}}el('point').onchange=fields;el('apply').onclick=async()=>{if(busy||!project)return;busy=true;el('apply').disabled=true;el('error').textContent='';try{let next=structuredClone(project),p=next.points.find(p=>p.id===el('point').value);if(!p)throw Error('请选择点位');for(let k of ['x','y','w','d','count'])p[k]=el('field-'+k).valueAsNumber;let v=await rpc('validate_layout',{project:next});if(v.errors.length)throw Error(v.errors.join('；'));let q=await rpc('calculate_quote',{project:next});next.revision=(project.revision||1)+1;project=next;draw();quote(q);el('error').textContent='修改已应用（尚未云端保存）'}catch(e){el('error').textContent=e.message}finally{busy=false;el('apply').disabled=false}};el('save').onclick=async()=>{if(busy||!project)return;busy=true;el('save').disabled=true;try{let r=await rpc('save_project',{project,expectedRevision:savedRevision});savedRevision=r.revision;project.persistedRevision=r.revision;el('error').textContent='云端保存成功 · 版本 '+r.revision}catch(e){el('error').textContent=e.message}finally{busy=false;el('save').disabled=false}};window.addEventListener('message',e=>{if(e.source!==parent)return;let m=e.data;if(m?.id===1&&m.result)send('ui/notifications/initialized',{});if(pending.has(m?.id)){let f=pending.get(m.id);pending.delete(m.id);f(m)}if(m?.method==='ui/notifications/tool-result')show(m.params)});send('ui/initialize',{appInfo:{name:'活动设计工作台',version:'0.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'},1);
-</script></html>`;
+import { mount } from '../src/event-client.mjs'
+
+export const appUri='ui://event/workspace.html'
+export const appMime='text/html;profile=mcp-app'
+export const eventApp=`<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活动设计工作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:16px;max-width:960px;color:#182642;background:white;font:14px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,p,h2{margin:0}h1{font-size:20px}h2{font-size:16px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,#meta,#hint{font-size:13px;color:#536683}
+button,input,select,a{font:inherit;color:inherit;border:1px solid #d5deed;border-radius:8px;background:white;padding:8px 12px;min-width:0}
+button,a{cursor:pointer;font-weight:600}
+button:hover{background:#eff4ff}
+button:disabled{opacity:.55;cursor:default}
+.primary,a{background:#305be5;color:white;border-color:transparent;text-decoration:none}
+.primary:hover{background:#2347c9}
+nav{justify-content:flex-start;border-bottom:1px solid #e1e6f1;margin:14px 0;gap:6px}
+nav button{border:none;border-radius:0;border-bottom:3px solid transparent;color:#596982;padding:10px}
+nav [aria-pressed=true]{color:#234ed8;border-color:currentColor}
+[hidden]{display:none!important}
+#plan{display:block;width:100%;height:auto;max-height:320px;margin:10px auto;background:#f5f8fe;border:1px solid #d6e1f2;border-radius:10px;padding:10px}
+rect[data-point]{cursor:pointer}
+rect.active{stroke:#173fc7;stroke-width:3;vector-effect:non-scaling-stroke}
+text{pointer-events:none;fill:#182642;font-weight:600}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin:10px 0}
+label{font-size:13px;color:#51627a}
+input,select{display:block;width:100%;margin-top:4px;color:#17233f;padding:8px;font-size:16px}
+#point{width:auto;max-width:100%}
+#summary{background:#edf3ff;border-radius:12px;padding:15px;margin-bottom:12px}
+#total{display:block;color:#2049c5;font-size:26px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #e3e9f3}
+th:first-child,td:first-child{text-align:left}
+#checks .line{padding:12px 0;border-bottom:1px solid #e3e9f3}
+#status:not(:empty){margin:10px 0;color:#234ecb}
+#status.error{color:#af3220}
+#file p{margin:12px 0 22px}
+@media(max-width:480px){body{padding:12px}#fields{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:9px 6px}td,th{font-size:13px}nav{gap:2px}}
+@media(max-width:520px){
+  #cost thead{display:none}
+  #cost tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 0;border-bottom:1px solid #e3e9f3}
+  #cost td{border:none;text-align:left;padding:1px 0}
+  #cost td:first-child{grid-column:1/-1;font-weight:600;font-size:15px}
+  #cost td:nth-child(2),#cost td:nth-child(3){grid-column:1;color:#536683}
+  #cost td:nth-child(3)::before{content:"单价 ¥ "}
+  #cost td:last-child{grid-column:2;grid-row:2/4;font-weight:600;font-size:15px}
+  #cost td:last-child::before{content:"¥ "}
+  #tax{margin-top:10px}
+}
+</style></head>
+<body>
+<header><div><h1 id="name">活动设计工作台</h1><p id="meta"></p></div><button id="save" hidden>保存到云端</button></header>
+<nav hidden><button data-panel="layout">会场布置</button><button data-panel="cost">物料报价</button><button data-panel="inspection">施工验收</button></nav>
+<div id="layout" hidden>
+<div class="line"><h2>平面示意图</h2><small id="stats"></small></div>
+<svg id="plan" aria-label="会场平面图"></svg>
+<form hidden>
+<div class="line"><select id="point" aria-label="选择点位"></select><small>左上角为原点 · 单位为毫米</small></div>
+<div id="fields"></div><button type="button" id="reset" hidden>撤销未应用的修改</button>
+<div class="line"><span id="hint"></span><button id="apply" class="primary">应用并更新报价</button></div>
+</form>
+</div>
+<div id="cost" hidden>
+<div id="summary">含税总价<strong id="total"></strong><p id="upper"></p></div>
+<table><thead><tr><th>点位与物料</th><th>数量</th><th>单价（元）</th><th>小计（元）</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="tax"></p></div>
+<div id="inspection" hidden><h2 id="progress"></h2><div id="checks"></div><small>请在对话中提供现场照片并确认验收结果。修改布置后，旧记录需重新复核。</small></div>
+<div id="file" hidden><p id="spec"></p><a id="download">下载印刷文件</a></div>
+<p id="status" role="status">正在接收活动方案…</p>
+<script>(${mount.toString()})()</script></body></html>`
