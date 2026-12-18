@@ -10,5 +10,8 @@
     "dev": "node server.mjs",
     "test": "node --test test/*.test.mjs",
     "build": "node --check public/core.mjs && node --check public/app.mjs && node --check api/mcp.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
   }
 }
