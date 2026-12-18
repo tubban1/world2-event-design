@@ -195,6 +195,9 @@ export function mount({imageFeatures,compareImages,comparisonText,pointReference
   function draw() {
     closeEffect()
     const {width,depth,points,venue,checks,revision} = project
+    const snapshot={id:project.id,name:project.name,width,depth,points,venue,prices:project.prices,tax:project.tax,brief:project.brief,revision,flow:project.flow,designSummary:project.designSummary,assumptions:project.assumptions,imageObservation:project.imageObservation};
+    el('design-link').href='https://event.world2.co/design.html#project='+encodeURIComponent(JSON.stringify(snapshot));
+    el('design-link').hidden=false
     el('meta').textContent = width/1000+' × '+depth/1000+' 米 · '+points.length+' 个点位'
     const seats = points.reduce((n,p)=>n+(p.sku==='CHR'?p.count:0),0)
     el('stats').textContent = seats ? seats+' 个座位' : '按场地比例绘制'
@@ -382,7 +385,7 @@ export function mount({imageFeatures,compareImages,comparisonText,pointReference
     project = null
     resetInspection()
     panel('')
-    one('nav').hidden = el('save').hidden = el('file').hidden = true
+    one('nav').hidden = el('save').hidden = el('file').hidden = el('design-link').hidden = true
     el('meta').textContent = ''
     el('name').textContent = '活动设计工作台'
     status('')

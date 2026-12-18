@@ -7,7 +7,7 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "node server.mjs",
+    "dev": "node --env-file-if-exists=.env server.mjs",
     "test": "node --test test/*.test.mjs",
     "build": "node --check public/core.mjs && node --check public/app.mjs && node --check api/mcp.mjs && esbuild src/scene3d.mjs --bundle --format=esm --minify --outfile=public/scene3d.bundle.mjs"
   },

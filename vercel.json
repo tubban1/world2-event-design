@@ -26,5 +26,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/mcp.mjs": {
+      "maxDuration": 180
+    }
+  }
 }

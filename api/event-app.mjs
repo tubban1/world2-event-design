@@ -1,5 +1,5 @@
 import { mount } from '../src/event-client.mjs'
-import { drawEventEffect } from '../src/event-effect.mjs'
+import { drawEventEffect } from '../public/event-effect.mjs'
 import { imageFeatures,compareImages,compareHistograms,comparisonText,pointReference,progress } from '../public/inspection.mjs'
 
 export const appUri='ui://event/workspace.html'
@@ -63,7 +63,7 @@ th:first-child,td:first-child{text-align:left}
 }
 </style></head>
 <body>
-<header><div><h1 id="name">活动设计工作台</h1><p id="meta"></p></div><button id="save" hidden>保存到云端</button></header>
+<header><div><h1 id="name">活动设计工作台</h1><p id="meta"></p></div><div class="line"><a id="design-link" hidden target="_blank" rel="noopener">打开交互点位图</a><button id="save" hidden>保存到云端</button></div></header>
 <nav hidden><button data-panel="layout">会场布置</button><button data-panel="cost">物料报价</button><button data-panel="inspection">施工验收</button></nav>
 <div id="layout" hidden>
 <div class="line"><h2 id="diagram-title">平面示意图</h2><small id="stats"></small><button id="effect-toggle" type="button">查看空间效果</button></div>
