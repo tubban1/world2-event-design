@@ -5,7 +5,7 @@ import {timingSafeEqual} from 'node:crypto';import {createProject,materials,quot
 const object={type:'object'},project={type:'object',description:'完整的统一项目快照'},schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
 const definitions=[
 ['save_project','保存项目版本',schema({project},['project']), (a,owner)=>projectStore().save(owner,a.project)],
-['load_project','读取最新项目',schema({id:{type:'string'}},['id']), (a,owner)=>projectStore().load(owner,a.id)],
+['load_project','读取最新项目',schema({id:{type:'string'}},['id']), async(a,owner)=>{const p=await projectStore().load(owner,a.id);return {...p,persistedRevision:p.revision}}],
 ['project_history','查询项目历史版本',schema({id:{type:'string'}},['id']), (a,owner)=>projectStore().history(owner,a.id)],
 ['create_project','创建可编辑的活动项目',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},tax:{type:'integer'},brief:{type:'string'}}),a=>createProject(a)],
 ['generate_layout','生成带尺寸的活动布置方案',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'}}),a=>generateLayout(a)],
