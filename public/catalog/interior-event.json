@@ -1,0 +1,995 @@
+{
+  "source": "Interior cloud/catalog_index.json",
+  "commit": "d5ca1d4036ab9a9a6c2459bb2e7fddc54491bec2",
+  "status": "metadata-only",
+  "items": [
+    {
+      "family": "armchair",
+      "form": "lounge",
+      "bbox_cm": {
+        "max": [
+          41,
+          44.726,
+          80.526
+        ],
+        "min": [
+          -41,
+          -41.631,
+          0
+        ],
+        "size": [
+          82,
+          86.356,
+          80.526
+        ]
+      },
+      "default_params": {
+        "arm_width": 14,
+        "back_height": 80,
+        "depth": 84,
+        "fabric": "sofa_fabric",
+        "leg_height": 13,
+        "legs": "walnut",
+        "seat_height": 42,
+        "width": 82
+      },
+      "dimension_parameters": {
+        "arm_width": {
+          "default": 14,
+          "maximum": 20,
+          "minimum": 9,
+          "unit": "cm"
+        },
+        "back_height": {
+          "default": 80,
+          "maximum": 100,
+          "minimum": 70,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 84,
+          "maximum": 98,
+          "minimum": 74,
+          "unit": "cm"
+        },
+        "leg_height": {
+          "default": 13,
+          "maximum": 20,
+          "minimum": 6,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 42,
+          "maximum": 47,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 82,
+          "maximum": 100,
+          "minimum": 68,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "armchair",
+      "form": "wood_frame",
+      "bbox_cm": {
+        "max": [
+          34.75,
+          44.553,
+          80.255
+        ],
+        "min": [
+          -34.75,
+          -36.097,
+          0
+        ],
+        "size": [
+          69.5,
+          80.65,
+          80.255
+        ]
+      },
+      "default_params": {
+        "back_height": 80,
+        "depth": 78,
+        "fabric": "linen_oat",
+        "recline": 10,
+        "seat_height": 41,
+        "width": 70,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 80,
+          "maximum": 80,
+          "minimum": 80,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 78,
+          "maximum": 78,
+          "minimum": 78,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 41,
+          "maximum": 41,
+          "minimum": 41,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 70,
+          "maximum": 70,
+          "minimum": 70,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "balloon",
+      "form": "cluster",
+      "bbox_cm": {
+        "max": [
+          30.059,
+          33.608,
+          190.913
+        ],
+        "min": [
+          -44.868,
+          -38.454,
+          0
+        ],
+        "size": [
+          74.927,
+          72.062,
+          190.913
+        ]
+      },
+      "default_params": {
+        "anchor": "brass",
+        "count": 5,
+        "diameter": 28,
+        "palette": "blush_mix",
+        "seed": 3,
+        "spread": 20,
+        "string_length": 140
+      },
+      "dimension_parameters": {
+        "diameter": {
+          "default": 28,
+          "maximum": 28,
+          "minimum": 28,
+          "unit": "cm"
+        },
+        "spread": {
+          "default": 20,
+          "maximum": 20,
+          "minimum": 20,
+          "unit": "cm"
+        },
+        "string_length": {
+          "default": 140,
+          "maximum": 140,
+          "minimum": 140,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "balloon",
+      "form": "single",
+      "bbox_cm": {
+        "max": [
+          14.205,
+          13.836,
+          153.727
+        ],
+        "min": [
+          -13.727,
+          -14.104,
+          0
+        ],
+        "size": [
+          27.933,
+          27.94,
+          153.727
+        ]
+      },
+      "default_params": {
+        "anchor": "brass",
+        "color": "balloon_blush",
+        "diameter": 28,
+        "seed": 3,
+        "string_length": 120
+      },
+      "dimension_parameters": {
+        "diameter": {
+          "default": 28,
+          "maximum": 28,
+          "minimum": 28,
+          "unit": "cm"
+        },
+        "string_length": {
+          "default": 120,
+          "maximum": 120,
+          "minimum": 120,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "banner",
+      "form": "bunting",
+      "bbox_cm": {
+        "max": [
+          80.739,
+          0,
+          0.8
+        ],
+        "min": [
+          -80.739,
+          -4.165,
+          -31.65
+        ],
+        "size": [
+          161.477,
+          4.165,
+          32.45
+        ]
+      },
+      "default_params": {
+        "flag_height": 17,
+        "flag_width": 13,
+        "flags": 11,
+        "length": 160,
+        "palette": "sage_clay",
+        "sag": 14,
+        "seed": 6,
+        "tails": 14
+      },
+      "dimension_parameters": {
+        "flag_height": {
+          "default": 17,
+          "maximum": 17,
+          "minimum": 17,
+          "unit": "cm"
+        },
+        "flag_width": {
+          "default": 13,
+          "maximum": 13,
+          "minimum": 13,
+          "unit": "cm"
+        },
+        "length": {
+          "default": 160,
+          "maximum": 160,
+          "minimum": 160,
+          "unit": "cm"
+        },
+        "sag": {
+          "default": 14,
+          "maximum": 14,
+          "minimum": 14,
+          "unit": "cm"
+        },
+        "tails": {
+          "default": 14,
+          "maximum": 14,
+          "minimum": 14,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "bar_table",
+      "form": "rect",
+      "bbox_cm": {
+        "max": [
+          63,
+          27,
+          103
+        ],
+        "min": [
+          -63,
+          -27,
+          0
+        ],
+        "size": [
+          126,
+          54,
+          103
+        ]
+      },
+      "default_params": {
+        "depth": 54,
+        "footrail": "brass",
+        "frame": "walnut",
+        "height": 103,
+        "top": "oak",
+        "width": 126
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 54,
+          "maximum": 54,
+          "minimum": 54,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 103,
+          "maximum": 103,
+          "minimum": 103,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 126,
+          "maximum": 126,
+          "minimum": 126,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "bench",
+      "form": "dining_straight",
+      "bbox_cm": {
+        "max": [
+          70,
+          21.5,
+          46
+        ],
+        "min": [
+          -70,
+          -21.5,
+          0
+        ],
+        "size": [
+          140,
+          43,
+          46
+        ]
+      },
+      "default_params": {
+        "depth": 43,
+        "frame": "walnut",
+        "height": 46,
+        "seat_material": "oak",
+        "width": 140
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 43,
+          "maximum": 43,
+          "minimum": 43,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 46,
+          "maximum": 46,
+          "minimum": 46,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 140,
+          "maximum": 140,
+          "minimum": 140,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "bench",
+      "form": "entry",
+      "bbox_cm": {
+        "max": [
+          80,
+          24.5,
+          50
+        ],
+        "min": [
+          -80,
+          -24.5,
+          0
+        ],
+        "size": [
+          160,
+          49,
+          50
+        ]
+      },
+      "default_params": {
+        "depth": 49,
+        "frame": "walnut",
+        "height": 50,
+        "seat_material": "linen_oat",
+        "width": 160
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 49,
+          "maximum": 49,
+          "minimum": 49,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 50,
+          "maximum": 50,
+          "minimum": 50,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 160,
+          "maximum": 160,
+          "minimum": 160,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "chair",
+      "form": "dining_wood",
+      "bbox_cm": {
+        "max": [
+          23.597,
+          26.362,
+          83.822
+        ],
+        "min": [
+          -23.597,
+          -26.097,
+          0
+        ],
+        "size": [
+          47.194,
+          52.46,
+          83.822
+        ]
+      },
+      "default_params": {
+        "back_height": 84,
+        "depth": 53,
+        "seat_height": 45,
+        "width": 48,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 84,
+          "maximum": 84,
+          "minimum": 84,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 53,
+          "maximum": 53,
+          "minimum": 53,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 45,
+          "maximum": 45,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "maximum": 48,
+          "minimum": 48,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "chair",
+      "form": "folding",
+      "bbox_cm": {
+        "max": [
+          22.3,
+          25.75,
+          83.654
+        ],
+        "min": [
+          -22.3,
+          -25.75,
+          0
+        ],
+        "size": [
+          44.6,
+          51.5,
+          83.654
+        ]
+      },
+      "default_params": {
+        "back_height": 84,
+        "depth": 53,
+        "seat_height": 45,
+        "width": 46,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 84,
+          "maximum": 84,
+          "minimum": 84,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 53,
+          "maximum": 53,
+          "minimum": 53,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 45,
+          "maximum": 45,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 46,
+          "maximum": 46,
+          "minimum": 46,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "chair",
+      "form": "rocking",
+      "bbox_cm": {
+        "max": [
+          30.95,
+          40.5,
+          92.39
+        ],
+        "min": [
+          -30.95,
+          -40.5,
+          0
+        ],
+        "size": [
+          61.9,
+          81,
+          92.39
+        ]
+      },
+      "default_params": {
+        "back_height": 93,
+        "depth": 83,
+        "seat_height": 42,
+        "width": 62,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 93,
+          "maximum": 93,
+          "minimum": 93,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 83,
+          "maximum": 83,
+          "minimum": 83,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 42,
+          "maximum": 42,
+          "minimum": 42,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 62,
+          "maximum": 62,
+          "minimum": 62,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "chair",
+      "form": "upholstered",
+      "bbox_cm": {
+        "max": [
+          22,
+          24.5,
+          91.5
+        ],
+        "min": [
+          -22,
+          -23.559,
+          0
+        ],
+        "size": [
+          44,
+          48.059,
+          91.5
+        ]
+      },
+      "default_params": {
+        "back_height": 84,
+        "depth": 53,
+        "fabric": "linen",
+        "seat_height": 45,
+        "width": 48,
+        "wood": "oak"
+      },
+      "dimension_parameters": {
+        "back_height": {
+          "default": 84,
+          "maximum": 84,
+          "minimum": 84,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 53,
+          "maximum": 53,
+          "minimum": 53,
+          "unit": "cm"
+        },
+        "seat_height": {
+          "default": 45,
+          "maximum": 45,
+          "minimum": 45,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 48,
+          "maximum": 48,
+          "minimum": 48,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "checkout_counter",
+      "form": "staff_return",
+      "bbox_cm": {
+        "max": [
+          110,
+          46.5,
+          110
+        ],
+        "min": [
+          -110,
+          -46.5,
+          0
+        ],
+        "size": [
+          220,
+          93,
+          110
+        ]
+      },
+      "default_params": {
+        "body": "lacquer_sage",
+        "depth": 93,
+        "guest_height": 110,
+        "hardware": "metal_dark",
+        "staff_height": 88,
+        "top": "oak",
+        "top_thickness": 3,
+        "width": 220
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 93,
+          "maximum": 120,
+          "minimum": 75,
+          "unit": "cm"
+        },
+        "guest_height": {
+          "default": 110,
+          "maximum": 115,
+          "minimum": 98,
+          "unit": "cm"
+        },
+        "staff_height": {
+          "default": 88,
+          "maximum": 95,
+          "minimum": 77,
+          "unit": "cm"
+        },
+        "top_thickness": {
+          "default": 3,
+          "maximum": 4.8,
+          "minimum": 2.2,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 220,
+          "maximum": 310,
+          "minimum": 160,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coffee_table",
+      "form": "nesting",
+      "bbox_cm": {
+        "max": [
+          47.125,
+          35,
+          42
+        ],
+        "min": [
+          -47.125,
+          -35,
+          0
+        ],
+        "size": [
+          94.25,
+          70,
+          42
+        ]
+      },
+      "default_params": {
+        "frame": "match_top",
+        "height": 42,
+        "shape": "round",
+        "size": 70,
+        "small_height": 35,
+        "small_size": 52,
+        "top": "travertine"
+      },
+      "dimension_parameters": {
+        "height": {
+          "default": 42,
+          "maximum": 42,
+          "minimum": 42,
+          "unit": "cm"
+        },
+        "size": {
+          "default": 70,
+          "maximum": 70,
+          "minimum": 70,
+          "unit": "cm"
+        },
+        "small_height": {
+          "default": 35,
+          "maximum": 35,
+          "minimum": 35,
+          "unit": "cm"
+        },
+        "small_size": {
+          "default": 52,
+          "maximum": 52,
+          "minimum": 52,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coffee_table",
+      "form": "rect",
+      "bbox_cm": {
+        "max": [
+          60,
+          30,
+          38
+        ],
+        "min": [
+          -60,
+          -30,
+          0
+        ],
+        "size": [
+          120,
+          60,
+          38
+        ]
+      },
+      "default_params": {
+        "base": "legs",
+        "corner_radius": 4,
+        "depth": 60,
+        "frame": "match_top",
+        "height": 38,
+        "lower_shelf": "none",
+        "top": "oak",
+        "width": 120
+      },
+      "dimension_parameters": {
+        "corner_radius": {
+          "default": 4,
+          "maximum": 4,
+          "minimum": 4,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 60,
+          "maximum": 60,
+          "minimum": 60,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 38,
+          "maximum": 38,
+          "minimum": 38,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 120,
+          "maximum": 120,
+          "minimum": 120,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "coffee_table",
+      "form": "round",
+      "bbox_cm": {
+        "max": [
+          45,
+          45,
+          40
+        ],
+        "min": [
+          -45,
+          -45,
+          0.375
+        ],
+        "size": [
+          90,
+          90,
+          39.625
+        ]
+      },
+      "default_params": {
+        "base": "tripod",
+        "diameter": 90,
+        "frame": "match_top",
+        "height": 40,
+        "top": "oak"
+      },
+      "dimension_parameters": {
+        "diameter": {
+          "default": 90,
+          "maximum": 90,
+          "minimum": 90,
+          "unit": "cm"
+        },
+        "height": {
+          "default": 40,
+          "maximum": 40,
+          "minimum": 40,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "sofa",
+      "form": "L_corner",
+      "bbox_cm": {
+        "max": [
+          132.5,
+          43,
+          77.112
+        ],
+        "min": [
+          -132.5,
+          -117.526,
+          0
+        ],
+        "size": [
+          265,
+          160.526,
+          77.112
+        ]
+      },
+      "default_params": {
+        "chaise_depth": 163,
+        "chaise_side": "left",
+        "depth": 89,
+        "fabric": "sofa_fabric",
+        "width": 265
+      },
+      "dimension_parameters": {
+        "chaise_depth": {
+          "default": 163,
+          "maximum": 163,
+          "minimum": 163,
+          "unit": "cm"
+        },
+        "depth": {
+          "default": 89,
+          "maximum": 89,
+          "minimum": 89,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 265,
+          "maximum": 265,
+          "minimum": 265,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "sofa",
+      "form": "three_seat",
+      "bbox_cm": {
+        "max": [
+          117.5,
+          43,
+          77.11
+        ],
+        "min": [
+          -117.5,
+          -43,
+          0
+        ],
+        "size": [
+          235,
+          86,
+          77.11
+        ]
+      },
+      "default_params": {
+        "depth": 89,
+        "fabric": "sofa_fabric",
+        "width": 235
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 89,
+          "maximum": 89,
+          "minimum": 89,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 235,
+          "maximum": 235,
+          "minimum": 235,
+          "unit": "cm"
+        }
+      }
+    },
+    {
+      "family": "sofa",
+      "form": "two_seat",
+      "bbox_cm": {
+        "max": [
+          91,
+          43,
+          77.095
+        ],
+        "min": [
+          -91,
+          -43,
+          0
+        ],
+        "size": [
+          182,
+          86,
+          77.095
+        ]
+      },
+      "default_params": {
+        "depth": 89,
+        "fabric": "sofa_fabric",
+        "width": 182
+      },
+      "dimension_parameters": {
+        "depth": {
+          "default": 89,
+          "maximum": 89,
+          "minimum": 89,
+          "unit": "cm"
+        },
+        "width": {
+          "default": 182,
+          "maximum": 182,
+          "minimum": 182,
+          "unit": "cm"
+        }
+      }
+    }
+  ]
+}
