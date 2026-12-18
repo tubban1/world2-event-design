@@ -23,6 +23,17 @@ function fileInput(key,title,option=''){
 if(order===27)$('inputs').innerHTML=fileInput('image','报价表 / 价目表照片（可选）')+'<div class="asset-input"><label>原始清单与待核报价 JSON<input id="json" type="file" accept=".json"></label><small>上传结构化清单可直接精确核算。也可直接使用自然语言。</small></div>';
 if(order===28)$('inputs').innerHTML=fileInput('reference','1. 设计效果参考图')+fileInput('photo','2. 现场照片','capture="environment"')+'<div class="asset-input"><label>已有项目 JSON（可选）<input id="json" type="file" accept=".json"></label><small>未导入时，模型从提示词提取施工点位清单。</small><label>当前点位<select id="point-id"><option value="">按提示词识别</option></select></label></div>';
 if(order===29)$('inputs').innerHTML=fileInput('image','尺寸表照片（可选）')+'<div class="asset-input"><label>尺寸表 JSON（可选）<input id="json" type="file" accept=".json"></label><small>实际图片设计稿在生成规格后逐项附加（JPEG/PNG/WebP）。</small></div>';
+if(order===27||order===29){
+  const box=$('image').closest('.asset-input');
+  const button=document.createElement('button');button.type='button';button.textContent='使用表格图片示例';
+  button.onclick=async()=>{try{
+    const path=order===27?'/demo-assets/quote-agent-table.png':'/demo-assets/print-agent-table.png';
+    displayImage('image',await fetchImage(path));jsonInput=null;
+    $('prompt').value=order===27?'请根据图片中的原始清单和价目表，精确计算含税报价，税率6%，金额用人民币。':'请根据图片里的尺寸表和设计文字生成对应印刷PDF，按图中编号、尺寸、材质及出血。';
+    status('已加载精确表格图片示例');
+  }catch(e){status(e.message,true)}};
+  box.append(button);
+}
 function readData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('无法读取文件'));r.readAsDataURL(file)})}
 async function imageData(file){
  const source=await readData(file),im=new Image();im.src=source;await im.decode();
