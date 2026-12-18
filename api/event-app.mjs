@@ -99,7 +99,7 @@ th:first-child,td:first-child{text-align:left}
 <p id="comparison" role="status"></p>
 <img id="inspect-preview" alt="现场照片" hidden>
 <label>3. 核对结果<select id="inspect-review"><option value="pending">待复核</option><option value="complete">符合设计</option><option value="mismatch">明显不符</option><option value="missing">缺项</option></select></label>
-<p class="notice">图片对比在本机完成。确认记录时将现场照片传给授权的项目服务，需人工核对结果。</p>
+<p class="notice">图片对比在本机完成。确认记录时将现场照片传给项目服务，需人工核对结果。</p>
 <button id="record" type="submit" class="primary" disabled>确认记录</button>
 </form>
 <details open><summary>点位验收状态</summary><div id="checks"></div></details>

@@ -341,7 +341,7 @@ export function mount({imageFeatures,compareImages,comparisonText,pointReference
     catch(e) {
       if(current!==generation) return
       if(el('total').textContent==='正在核算…') el('total').textContent = el('hint').textContent = '报价暂不可用'
-      status(/[\u4e00-\u9fff]/.test(e.message)?e.message:'操作失败，请检查项目授权和连接后重试',true)
+      status(/[\u4e00-\u9fff]/.test(e.message)?e.message:'操作失败，请检查网络连接后重试',true)
     } finally { if(current===generation) {lock(false);el('price-sku').disabled=priceDirty;dirty(!el('reset').hidden);inspectionReady()} }
   }
   one('form').onsubmit = e=>{

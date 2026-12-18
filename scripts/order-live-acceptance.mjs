@@ -4,14 +4,13 @@ import assert from 'node:assert/strict'
 import { performance } from 'node:perf_hooks'
 
 const url = process.env.EVENT_TEST_URL
-const token = process.env.EVENT_MCP_TOKEN
 const output = process.env.EVENT_TEST_ARTIFACTS
-assert(url && token && output, 'Configure EVENT_TEST_URL, EVENT_MCP_TOKEN and EVENT_TEST_ARTIFACTS')
+assert(url && output, 'Configure EVENT_TEST_URL and EVENT_TEST_ARTIFACTS')
 const report = {}
-async function rpc(method, params, authorization = token) {
+async function rpc(method, params) {
   const response = await fetch(url+'/mcp', {
     method:'POST',
-    headers:{'content-type':'application/json', ...(authorization ? {authorization:'Bearer '+authorization} : {})},
+    headers:{'content-type':'application/json'},
     body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})
   })
   assert.equal(response.status,200)
@@ -30,13 +29,13 @@ const health = await fetch(url+'/health')
 assert(health.ok)
 const home=await fetch(url).then(r=>r.text())
 assert(home.includes('安装并试用'))
-const list = await rpc('tools/list',{},'')
+const list = await rpc('tools/list',{})
 assert.equal(list.result.tools.length,14)
 const resourceUri=list.result.tools.find(t=>t.name==='generate_layout')._meta.ui.resourceUri
-const resource=await rpc('resources/read',{uri:resourceUri},'')
+const resource=await rpc('resources/read',{uri:resourceUri})
 assert(resource.result.contents[0].text.includes('施工验收'))
-assert.equal((await rpc('tools/call',{name:'generate_layout',arguments:{}},'')).error.code,-32001)
-console.log('PASS production homepage, health, discovery, App resource, unauthenticated refusal')
+assert.equal((await rpc('tools/call',{name:'generate_layout',arguments:{}})).result.isError,false)
+console.log('PASS production homepage, health, discovery, App resource, unauthenticated tool execution')
 const scenarios = [
   {name:'虚构会议厅',width:18000,depth:12000,brief:'发布会 60 人',tax:600},
   {name:'虚构展示厅',width:12000,depth:9000,brief:'展会',tax:900}

@@ -1,16 +1,13 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
 import {spawn} from 'node:child_process'
-import {randomUUID} from 'node:crypto'
 const {chromium} = await import('playwright-core').catch(()=>import('../../world2-visual/node_modules/playwright-core/index.mjs'))
 const remote = process.env.EVENT_TEST_URL
 const url = remote || 'http://127.0.0.1:4197'
-const token = remote ? process.env.EVENT_MCP_TOKEN : randomUUID()
-assert(token)
-const server = remote ? null : spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4197',DATABASE_URL:'',EVENT_MCP_TOKEN:token}})
+const server = remote ? null : spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4197',DATABASE_URL:''}})
 let browser
 async function rpc(method,params={}) {
-  const response = await fetch(url+'/mcp',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})})
+  const response = await fetch(url+'/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})})
   if(response.status===202) return
   const data = await response.json()
   assert(!data.error,JSON.stringify(data.error))
@@ -36,7 +33,7 @@ try {
   browser = await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true})
   for(const width of [1280,375,320]){
     const page = await browser.newPage({viewport:{width,height:940},permissions:['clipboard-read','clipboard-write']})
-    page.setDefaultTimeout(4500)
+    page.setDefaultTimeout(remote?20000:4500)
     const errors = []
     page.on('pageerror',e=>errors.push(e.message))
     const fit = async frame=>assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
@@ -57,8 +54,12 @@ try {
         const {id,method,params}=e.data
         if(method==='ui/notifications/initialized') {window.ready=true;return}
         if(!['ui/initialize','tools/call'].includes(method)) return
-        const result = method==='ui/initialize'?{}:await window.invoke(method,params)
-        frame.contentWindow.postMessage({jsonrpc:'2.0',result,id},'*')
+        try {
+          const result = method==='ui/initialize'?{}:await window.invoke(method,params)
+          frame.contentWindow.postMessage({jsonrpc:'2.0',result,id},'*')
+        } catch (err) {
+          frame.contentWindow.postMessage({jsonrpc:'2.0',error:{message:err.message},id},'*')
+        }
       })
       frame.srcdoc=html
     },app)
@@ -135,7 +136,8 @@ try {
     await frame.waitForFunction(()=>document.getElementById('inspect-review').value==='mismatch')
     await shot('inspection')
     await frame.click('#record')
-    await frame.waitForFunction(()=>document.getElementById('status').textContent.includes('已记录验收'))
+    await frame.waitForFunction(()=>{const s=document.getElementById('status');return s.textContent.includes('已记录验收')||s.classList.contains('error')})
+    assert.match(await frame.innerText('#status'),/已记录验收/)
     assert.match(await frame.innerText('#checks'),/P02 · 背景屏\s*不符/)
     const [progressDownload]=await Promise.all([page.waitForEvent('download'),frame.click('#progress-export')])
     assert.equal(progressDownload.suggestedFilename(),'施工进度.json')
