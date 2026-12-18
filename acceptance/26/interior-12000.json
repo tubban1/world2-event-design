@@ -1,0 +1,43 @@
+{
+  "source": "World2 Interior plan_design",
+  "scope": "project",
+  "status": "geometry_validated_only",
+  "ok": true,
+  "saved": false,
+  "full_3d_complete": false,
+  "level": {
+    "gross_area_m2": 108,
+    "outline_cm": [
+      [
+        0,
+        0
+      ],
+      [
+        1200,
+        0
+      ],
+      [
+        1200,
+        900
+      ],
+      [
+        0,
+        900
+      ]
+    ],
+    "room_graph": {
+      "gross_indoor_area_m2": 108,
+      "area_closure_error_ratio": 0
+    },
+    "shape": {
+      "family": "orthogonal_convex",
+      "segments": 4,
+      "curved_segments": 0,
+      "non_orthogonal": false,
+      "non_axis_aligned": false,
+      "concave": false,
+      "has_curves": false
+    }
+  },
+  "notice": "Only read-only geometry verification; no published asset integration or live editable project was created."
+}
