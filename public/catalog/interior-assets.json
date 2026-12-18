@@ -1,0 +1,214 @@
+{
+  "source": "Interior cloud/manifest.json",
+  "assets": [
+    {
+      "id": "bar_table_rect_0143edbfeb8ad9a4",
+      "family": "bar_table",
+      "form": "rect",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bar_table/rect/1.0.0/3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e.glb",
+      "glb_sha256": "3b486cc9e44505b84592be3ee26fa28ab6de0c1e66dca7c29b1cf1a732d6683e",
+      "size_bytes": 603768,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/bar_table/rect/1.0.0-3b486cc9.json",
+      "admission_sha256": "0dd0798877f4f93f9b3099d1601fbe045840ee2c7866004a2fd6eaaca4efdd83"
+    },
+    {
+      "id": "armchair_wood_frame_6b9448702200af16",
+      "family": "armchair",
+      "form": "wood_frame",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/wood_frame/1.0.0/fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20.glb",
+      "glb_sha256": "fe1608dbd0fa9aa24680f6ad376f7c8a27d9c2162b6071d504700a7d87bb3c20",
+      "size_bytes": 1247632,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/armchair/wood_frame/1.0.0-fe1608db.json",
+      "admission_sha256": "032e680639200518cc05a5b65c73c634b6bab0ef48e3617efcf9ef8f7fef3d69"
+    },
+    {
+      "id": "balloon_cluster_955702de8bbd680c",
+      "family": "balloon",
+      "form": "cluster",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/balloon/cluster/1.0.0/0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435.glb",
+      "glb_sha256": "0c11cb8dd4d10558483cbe5d15fd8e2fbf1b471fe3692a34ca250256f95aa435",
+      "size_bytes": 1693104,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/balloon/cluster/1.0.0-0c11cb8d.json",
+      "admission_sha256": "db282d1bc274c7cc1f09be9d6ceee64686e34b74b3026467748b9d432100dd2b"
+    },
+    {
+      "id": "balloon_single_85686b4dc92f0728",
+      "family": "balloon",
+      "form": "single",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/balloon/single/1.0.0/7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2.glb",
+      "glb_sha256": "7ad43b9aac11a89e12a1235afeddf4062ced386207f0496dbadd9068746db6e2",
+      "size_bytes": 502468,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/balloon/single/1.0.0-7ad43b9a.json",
+      "admission_sha256": "af86076cc67a9e9a1d4f93cd4fbc8df4ae4eb0ba2de82b94c941cb1763b1ca0e"
+    },
+    {
+      "id": "banner_bunting_0d8b521d52a7b684",
+      "family": "banner",
+      "form": "bunting",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/banner/bunting/1.0.0/daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d.glb",
+      "glb_sha256": "daf5547575d5ffa82db3441a01db258bdd8eb608f248f262ca3900a35c818a5d",
+      "size_bytes": 1630944,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/banner/bunting/1.0.0-daf55475.json",
+      "admission_sha256": "55af52612aec2f9d2ddc51cb1d11c729243d2e60e1a710575e617a58e09b310c"
+    },
+    {
+      "id": "bench_dining_straight_6b4af884c2829ccc",
+      "family": "bench",
+      "form": "dining_straight",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bench/dining_straight/1.0.0/8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171.glb",
+      "glb_sha256": "8b7b8a2dc7a24bbaebef2787a941b7f5e8c8d481f53d5166bf267ebfdeb00171",
+      "size_bytes": 477528,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/bench/dining_straight/1.0.0-8b7b8a2d.json",
+      "admission_sha256": "317fab583a55b891f8beffa046056d3be990fe9bf2b07acd9476085116f9517b"
+    },
+    {
+      "id": "bench_entry_2007edd5b748833b",
+      "family": "bench",
+      "form": "entry",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/bench/entry/1.0.0/f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612.glb",
+      "glb_sha256": "f93f58df82ab59eb3b55038c33fb4e3ee2ea88c3336da553d101e4ce974f9612",
+      "size_bytes": 700672,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/bench/entry/1.0.0-f93f58df.json",
+      "admission_sha256": "3d5f9dfe84fe0b2d9c5f9f381725098f7b1569e5e02911ee138eae0f844b8583"
+    },
+    {
+      "id": "chair_dining_wood_4f2593547e25098c",
+      "family": "chair",
+      "form": "dining_wood",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/dining_wood/1.0.0/76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77.glb",
+      "glb_sha256": "76f08fbb81e5f11b22492cbf438277d6951c1ed48b5019ef6c1c8856ff9fec77",
+      "size_bytes": 350656,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/chair/dining_wood/1.0.0-76f08fbb.json",
+      "admission_sha256": "471d733c766bb881fe227d5f729b9f3f483b2dacd30f50a1d379084821260da8"
+    },
+    {
+      "id": "chair_folding_d5d347daf45dc658",
+      "family": "chair",
+      "form": "folding",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/folding/1.0.0/9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1.glb",
+      "glb_sha256": "9e7529dbb59976b30a3c9e17b8ebd9ea1b661952e4a0729d8b479ce6bd59a1d1",
+      "size_bytes": 527896,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/chair/folding/1.0.0-9e7529db.json",
+      "admission_sha256": "bb566e144f6aa47496b961394411607ea4efacdd46fd7ff1025d8b04b98b7cc7"
+    },
+    {
+      "id": "chair_rocking_58114e6f6a0824a6",
+      "family": "chair",
+      "form": "rocking",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/rocking/1.0.0/dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba.glb",
+      "glb_sha256": "dedf3cef9a7552477a0a1c885cbf301a68751cde7220b701e209dbe3be547bba",
+      "size_bytes": 566500,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/chair/rocking/1.0.0-dedf3cef.json",
+      "admission_sha256": "d541913f246abee4144168bd26d036694fe18aa32a51a03532c89fdd349c35f5"
+    },
+    {
+      "id": "chair_upholstered_813b66de1dcba29e",
+      "family": "chair",
+      "form": "upholstered",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/chair/upholstered/1.0.0/cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26.glb",
+      "glb_sha256": "cd8d44ddfcbfe2bcb48a72b031cc05346da55505216ce14334b5676852556a26",
+      "size_bytes": 715060,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/chair/upholstered/1.0.0-cd8d44dd.json",
+      "admission_sha256": "8abc17006f7d254a90290530781d39ccbd9cebdda3ed64faeed6bbed6f05246c"
+    },
+    {
+      "id": "coffee_table_nesting_b34199e02b468650",
+      "family": "coffee_table",
+      "form": "nesting",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_table/nesting/1.0.0/774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4.glb",
+      "glb_sha256": "774085663475957f242cf4f33ae8f2e2e68dbf98fe5491984d64ef21222d3dd4",
+      "size_bytes": 503896,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/coffee_table/nesting/1.0.0-77408566.json",
+      "admission_sha256": "ce502aa665159c00676da04f9926eb68996130db4b8fc57be69b49a3a4d65f7b"
+    },
+    {
+      "id": "coffee_table_rect_0542a57e0f9ed19f",
+      "family": "coffee_table",
+      "form": "rect",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_table/rect/1.0.0/397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db.glb",
+      "glb_sha256": "397f27049b669ad06824dc3682705acb4a4054a251c698f57386ec3c6ff3a1db",
+      "size_bytes": 316488,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/coffee_table/rect/1.0.0-397f2704.json",
+      "admission_sha256": "7603c7ba70c102e93af0b7079b6f43248003f7c67bc9e2fbd1e728f9e7982398"
+    },
+    {
+      "id": "coffee_table_round_5cc39def0d588e2e",
+      "family": "coffee_table",
+      "form": "round",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/coffee_table/round/1.0.0/8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7.glb",
+      "glb_sha256": "8dd6c4fe79b697a31cd057766b0cd648f674da94d410921ada302add795fe0a7",
+      "size_bytes": 349252,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/coffee_table/round/1.0.0-8dd6c4fe.json",
+      "admission_sha256": "e331f390281cafa0cf543f37d00f8577a458ec0b40ac7e868b7513b21eb40e85"
+    },
+    {
+      "id": "sofa_L_corner_1c14a18d9f7e74a6",
+      "family": "sofa",
+      "form": "L_corner",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/L_corner/1.0.0/1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f.glb",
+      "glb_sha256": "1d7e726bf4ad8c2ad1d7226aa5033c8b20ef6cfb770f0fd0c6c0fb49ffdb0f1f",
+      "size_bytes": 2003120,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/sofa/L_corner/1.0.0-1d7e726b.json",
+      "admission_sha256": "753c281cbaa9b4103af8721826498b1874b59004a979debce3066932e330c588"
+    },
+    {
+      "id": "sofa_three_seat_b874b48a69db155b",
+      "family": "sofa",
+      "form": "three_seat",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/three_seat/1.0.0/b540be287978e1ac1067bf9a53744d51b20a2f88b51a6b99b12abf1ccc310479.glb",
+      "glb_sha256": "b540be287978e1ac1067bf9a53744d51b20a2f88b51a6b99b12abf1ccc310479",
+      "size_bytes": 1729992,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/sofa/three_seat/1.0.0-b540be28.json",
+      "admission_sha256": "b5da92cbcc98ee53d4ecad3b6b368778ab3fc7083730bff6d3b08efdc1c0b465"
+    },
+    {
+      "id": "sofa_two_seat_40edc992db25e1a1",
+      "family": "sofa",
+      "form": "two_seat",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/sofa/two_seat/1.0.0/68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061.glb",
+      "glb_sha256": "68d6ca05525dbc6f85543c9f27662f917870e714e7053c60c0ffb1248284f061",
+      "size_bytes": 1433360,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/sofa/two_seat/1.0.0-68d6ca05.json",
+      "admission_sha256": "24f9576c4adb6561c409ac19f2caa485b55c32df61b258bbe224a7aa2140aa14"
+    },
+    {
+      "id": "armchair_lounge_856ce6958e6b0fa7",
+      "family": "armchair",
+      "form": "lounge",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/armchair/lounge/1.0.0/82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de.glb",
+      "glb_sha256": "82f30be9787715e97acb2972747277773806373f004f52e58ea7a277882613de",
+      "size_bytes": 1078684,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/armchair/lounge/1.0.0-82f30be9.json",
+      "admission_sha256": "a755a944ff571f89a059f437d0371e063d77861b29a166cbe265e2274f34552a"
+    },
+    {
+      "id": "checkout_counter_staff_return_43f1eea1088b8f92",
+      "family": "checkout_counter",
+      "form": "staff_return",
+      "public_url": "https://vlwyg51hasygvszb.public.blob.vercel-storage.com/interior/checkout_counter/staff_return/1.0.0/2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49.glb",
+      "glb_sha256": "2629bf5eefcf3e7a275873f22b58823bfc6c78defcd7d7ac6de70b3103b06e49",
+      "size_bytes": 2811184,
+      "reviewed": true,
+      "admission_receipt": "docs/asset-admissions/checkout_counter/staff_return/1.0.0-2629bf5e.json",
+      "admission_sha256": "37a77f561ff15e797b19d1aab6a356abcc610f8e9feea71b45230f409ac0934a"
+    }
+  ]
+}
