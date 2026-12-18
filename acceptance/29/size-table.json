@@ -1,0 +1,92 @@
+[
+  {
+    "id": "PR-01",
+    "width": 200,
+    "height": 100,
+    "bleed": 3,
+    "material": "PVC",
+    "design": "EVENT / 01",
+    "variant": 0
+  },
+  {
+    "id": "PR-02",
+    "width": 300,
+    "height": 200,
+    "bleed": 3,
+    "material": "Foam board",
+    "design": "EVENT / 02",
+    "variant": 1
+  },
+  {
+    "id": "PR-03",
+    "width": 420,
+    "height": 297,
+    "bleed": 3,
+    "material": "Vinyl",
+    "design": "EVENT / 03",
+    "variant": 2
+  },
+  {
+    "id": "PR-04",
+    "width": 600,
+    "height": 400,
+    "bleed": 3,
+    "material": "Paper",
+    "design": "EVENT / 04",
+    "variant": 3
+  },
+  {
+    "id": "PR-05",
+    "width": 800,
+    "height": 600,
+    "bleed": 3,
+    "material": "Fabric",
+    "design": "EVENT / 05",
+    "variant": 4
+  },
+  {
+    "id": "PR-06",
+    "width": 200,
+    "height": 100,
+    "bleed": 3,
+    "material": "PVC",
+    "design": "EVENT / 06",
+    "variant": 5
+  },
+  {
+    "id": "PR-07",
+    "width": 300,
+    "height": 200,
+    "bleed": 3,
+    "material": "Foam board",
+    "design": "EVENT / 07",
+    "variant": 6
+  },
+  {
+    "id": "PR-08",
+    "width": 420,
+    "height": 297,
+    "bleed": 3,
+    "material": "Vinyl",
+    "design": "EVENT / 08",
+    "variant": 7
+  },
+  {
+    "id": "PR-09",
+    "width": 600,
+    "height": 400,
+    "bleed": 3,
+    "material": "Paper",
+    "design": "EVENT / 09",
+    "variant": 8
+  },
+  {
+    "id": "PR-10",
+    "width": 800,
+    "height": 600,
+    "bleed": 3,
+    "material": "Fabric",
+    "design": "EVENT / 10",
+    "variant": 9
+  }
+]

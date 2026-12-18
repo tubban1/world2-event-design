@@ -3,7 +3,7 @@ import assetManifest from '../public/catalog/interior-assets.json' with {type:'j
 import {principal} from './principal.mjs';
 import {projectStore} from './project-store.mjs';
 import {eventApp, appUri, appMime} from './event-app.mjs';
-import {interiorBrief,visualParts} from '../public/integrations.mjs';
+import {interiorBrief,visualParts,houseHall} from '../public/integrations.mjs';
 import {createProject,materials,quote,checkQuote} from '../public/core.mjs';import {generateLayout,validateLayout,previewGeometry} from '../public/layout.mjs';import {recordInspection} from '../public/inspection.mjs';import {makePDF} from '../public/print.mjs';
 const object={type:'object'},project={type:'object',description:'完整的统一项目快照'},schema=(properties,required=[])=>({type:'object',properties,required,additionalProperties:false});
 const definitions=[
@@ -11,7 +11,8 @@ const definitions=[
 ['load_project','读取最新项目',schema({id:{type:'string'}},['id']), (a,owner)=>projectStore().load(owner,a.id)],
 ['project_history','查询项目历史版本',schema({id:{type:'string'}},['id']), (a,owner)=>projectStore().history(owner,a.id)],
 ['create_project','创建可编辑的活动项目',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},tax:{type:'integer'},brief:{type:'string'}}),a=>createProject(a)],
-['generate_layout','生成带尺寸的活动布置方案',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'}}),a=>generateLayout(a)],
+['generate_layout','生成带尺寸的活动布置方案',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'},venue:object}),a=>generateLayout(a)],
+['import_house_hall','从验证后的 HOUSE 矩形单层厅堂生成活动方案',schema({scene:object,brief:{type:'string'}},['scene']),a=>{let h=houseHall(a.scene);return {...generateLayout({...h,brief:a.brief}),houseLevel:h.houseLevel}}],
 ['validate_layout','校验空间几何及物料清单',schema({project},['project']),a=>({errors:validateLayout(a.project)})],
 ['render_preview','生成精确几何示意预览（非实景照片）',schema({project},['project']),a=>{let errors=validateLayout(a.project);if(errors.length)throw Error(errors.join('；'));let instances=scenePlan(a.project,assetManifest.assets);let ids=new Set(instances.map(x=>x.assetId).filter(Boolean));return {label:'三维设计示意（非实景照片）',geometry:previewGeometry(a.project),instances,assets:assetManifest.assets.filter(x=>ids.has(x.id)),interiorBrief:interiorBrief(a.project),visualSceneParts:visualParts(a.project)}}],
 ['list_materials','根据点位生成带价格的物料清单',schema({project},['project']),a=>materials(a.project)],

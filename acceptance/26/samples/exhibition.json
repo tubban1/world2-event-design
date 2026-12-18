@@ -1,0 +1,343 @@
+{
+  "project": {
+    "id": "4a1a845c-ac2d-4261-a56e-5ba365244ebd",
+    "name": "虚构品牌展览",
+    "width": 12000,
+    "depth": 9000,
+    "tax": 600,
+    "brief": "展览展位",
+    "points": [
+      {
+        "id": "P01",
+        "sku": "TAB",
+        "x": 300,
+        "y": 300,
+        "w": 1800,
+        "d": 600,
+        "count": 1
+      },
+      {
+        "id": "P02",
+        "sku": "BAN",
+        "x": 2400,
+        "y": 300,
+        "w": 1000,
+        "d": 400,
+        "count": 1
+      },
+      {
+        "id": "P03",
+        "sku": "BOO",
+        "x": 3600,
+        "y": 300,
+        "w": 2400,
+        "d": 1800,
+        "count": 1
+      },
+      {
+        "id": "P04",
+        "sku": "BOO",
+        "x": 6300,
+        "y": 300,
+        "w": 2400,
+        "d": 1800,
+        "count": 1
+      },
+      {
+        "id": "P05",
+        "sku": "BOO",
+        "x": 9000,
+        "y": 300,
+        "w": 2400,
+        "d": 1800,
+        "count": 1
+      },
+      {
+        "id": "P06",
+        "sku": "SOF",
+        "x": 300,
+        "y": 1200,
+        "w": 2200,
+        "d": 900,
+        "count": 1
+      },
+      {
+        "id": "P07",
+        "sku": "BEN",
+        "x": 300,
+        "y": 2400,
+        "w": 1600,
+        "d": 550,
+        "count": 1
+      }
+    ],
+    "prices": [
+      {
+        "id": "STG",
+        "name": "模块舞台",
+        "material": "钢架 / 防滑板",
+        "unit": "㎡",
+        "price": 18000
+      },
+      {
+        "id": "LED",
+        "name": "主背景屏",
+        "material": "LED P3",
+        "unit": "㎡",
+        "price": 45000
+      },
+      {
+        "id": "CHR",
+        "name": "观众椅",
+        "material": "金属 / 布面",
+        "unit": "件",
+        "price": 2800
+      },
+      {
+        "id": "TAB",
+        "name": "签到台",
+        "material": "木结构",
+        "unit": "件",
+        "price": 36000
+      },
+      {
+        "id": "BAN",
+        "name": "导视展板",
+        "material": "PVC",
+        "unit": "㎡",
+        "price": 9500
+      },
+      {
+        "id": "LGT",
+        "name": "灯光架",
+        "material": "铝合金",
+        "unit": "件",
+        "price": 65000
+      },
+      {
+        "id": "SOF",
+        "name": "接待沙发",
+        "material": "木框 / 布面",
+        "unit": "件",
+        "price": 48000
+      },
+      {
+        "id": "BEN",
+        "name": "休息长凳",
+        "material": "木 / 金属",
+        "unit": "件",
+        "price": 16000
+      },
+      {
+        "id": "BOO",
+        "name": "展示展位",
+        "material": "铝框 / 展板",
+        "unit": "件",
+        "price": 85000
+      }
+    ],
+    "checks": {},
+    "revision": 1,
+    "scheme": "exhibition"
+  },
+  "quote": {
+    "rows": [
+      {
+        "id": "P01",
+        "sku": "TAB",
+        "name": "签到台",
+        "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+        "modelName": "签到柜台 · 带侧柜",
+        "material": "木结构",
+        "spec": "1800×600 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 36000,
+        "amount": 36000
+      },
+      {
+        "id": "P02",
+        "sku": "BAN",
+        "name": "导视展板",
+        "modelId": "banner_bunting_0d8b521d52a7b684",
+        "modelName": "装饰横幅 · 彩旗",
+        "material": "PVC",
+        "spec": "1000×1800 mm",
+        "unit": "㎡",
+        "quantity": 1.8,
+        "price": 9500,
+        "amount": 17100
+      },
+      {
+        "id": "P03",
+        "sku": "BOO",
+        "name": "展示展位",
+        "modelId": null,
+        "modelName": "参数化构件",
+        "material": "铝框 / 展板",
+        "spec": "2400×1800 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 85000,
+        "amount": 85000
+      },
+      {
+        "id": "P04",
+        "sku": "BOO",
+        "name": "展示展位",
+        "modelId": null,
+        "modelName": "参数化构件",
+        "material": "铝框 / 展板",
+        "spec": "2400×1800 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 85000,
+        "amount": 85000
+      },
+      {
+        "id": "P05",
+        "sku": "BOO",
+        "name": "展示展位",
+        "modelId": null,
+        "modelName": "参数化构件",
+        "material": "铝框 / 展板",
+        "spec": "2400×1800 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 85000,
+        "amount": 85000
+      },
+      {
+        "id": "P06",
+        "sku": "SOF",
+        "name": "接待沙发",
+        "modelId": "sofa_two_seat_40edc992db25e1a1",
+        "modelName": "沙发 · 双人",
+        "material": "木框 / 布面",
+        "spec": "2200×900 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 48000,
+        "amount": 48000
+      },
+      {
+        "id": "P07",
+        "sku": "BEN",
+        "name": "休息长凳",
+        "modelId": "bench_dining_straight_6b4af884c2829ccc",
+        "modelName": "长凳 · 直排",
+        "material": "木 / 金属",
+        "spec": "1600×550 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 16000,
+        "amount": 16000
+      }
+    ],
+    "subtotal": 372100,
+    "taxRate": 600,
+    "tax": 22326,
+    "total": 394426,
+    "upper": "叁仟玖佰肆拾肆元贰角陆分"
+  },
+  "instances": [
+    {
+      "id": "P01",
+      "sku": "TAB",
+      "x": 300,
+      "y": 300,
+      "w": 1800,
+      "d": 600,
+      "count": 1,
+      "height": 1000,
+      "color": "#c18e64",
+      "name": "签到台",
+      "index": 0,
+      "assetId": "checkout_counter_staff_return_43f1eea1088b8f92"
+    },
+    {
+      "id": "P02",
+      "sku": "BAN",
+      "x": 2400,
+      "y": 300,
+      "w": 1000,
+      "d": 400,
+      "count": 1,
+      "height": 1800,
+      "color": "#e1a355",
+      "name": "导视",
+      "index": 0,
+      "assetId": "banner_bunting_0d8b521d52a7b684"
+    },
+    {
+      "id": "P03",
+      "sku": "BOO",
+      "x": 3600,
+      "y": 300,
+      "w": 2400,
+      "d": 1800,
+      "count": 1,
+      "height": 2400,
+      "color": "#7b9a9d",
+      "name": "展示展位",
+      "index": 0,
+      "assetId": null
+    },
+    {
+      "id": "P04",
+      "sku": "BOO",
+      "x": 6300,
+      "y": 300,
+      "w": 2400,
+      "d": 1800,
+      "count": 1,
+      "height": 2400,
+      "color": "#7b9a9d",
+      "name": "展示展位",
+      "index": 0,
+      "assetId": null
+    },
+    {
+      "id": "P05",
+      "sku": "BOO",
+      "x": 9000,
+      "y": 300,
+      "w": 2400,
+      "d": 1800,
+      "count": 1,
+      "height": 2400,
+      "color": "#7b9a9d",
+      "name": "展示展位",
+      "index": 0,
+      "assetId": null
+    },
+    {
+      "id": "P06",
+      "sku": "SOF",
+      "x": 300,
+      "y": 1200,
+      "w": 2200,
+      "d": 900,
+      "count": 1,
+      "height": 850,
+      "color": "#b6a48a",
+      "name": "接待沙发",
+      "index": 0,
+      "assetId": "sofa_two_seat_40edc992db25e1a1"
+    },
+    {
+      "id": "P07",
+      "sku": "BEN",
+      "x": 300,
+      "y": 2400,
+      "w": 1600,
+      "d": 550,
+      "count": 1,
+      "height": 500,
+      "color": "#a78b65",
+      "name": "休息长凳",
+      "index": 0,
+      "assetId": "bench_dining_straight_6b4af884c2829ccc"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "project": {
-    "id": "1e3610cb-63f7-405e-a4a7-843b5bcf6b07",
+    "id": "b3d2aa6f-2779-4297-a9f0-96ac55eda56c",
     "name": "虚构展示厅",
     "width": 12000,
     "depth": 9000,
@@ -104,6 +104,27 @@
         "material": "铝合金",
         "unit": "件",
         "price": 65000
+      },
+      {
+        "id": "SOF",
+        "name": "接待沙发",
+        "material": "木框 / 布面",
+        "unit": "件",
+        "price": 48000
+      },
+      {
+        "id": "BEN",
+        "name": "休息长凳",
+        "material": "木 / 金属",
+        "unit": "件",
+        "price": 16000
+      },
+      {
+        "id": "BOO",
+        "name": "展示展位",
+        "material": "铝框 / 展板",
+        "unit": "件",
+        "price": 85000
       }
     ],
     "checks": {},
@@ -115,6 +136,8 @@
         "id": "P01",
         "sku": "STG",
         "name": "模块舞台",
+        "modelId": null,
+        "modelName": "参数化构件",
         "material": "钢架 / 防滑板",
         "spec": "5280×1980 mm",
         "unit": "㎡",
@@ -126,6 +149,8 @@
         "id": "P02",
         "sku": "LED",
         "name": "主背景屏",
+        "modelId": null,
+        "modelName": "参数化构件",
         "material": "LED P3",
         "spec": "5280×3000 mm",
         "unit": "㎡",
@@ -137,6 +162,8 @@
         "id": "P03",
         "sku": "CHR",
         "name": "观众椅",
+        "modelId": "chair_folding_d5d347daf45dc658",
+        "modelName": "单人椅 · 折叠",
         "material": "金属 / 布面",
         "spec": "4500×3060 mm（区域）",
         "unit": "件",
@@ -148,6 +175,8 @@
         "id": "P04",
         "sku": "CHR",
         "name": "观众椅",
+        "modelId": "chair_folding_d5d347daf45dc658",
+        "modelName": "单人椅 · 折叠",
         "material": "金属 / 布面",
         "spec": "4500×3060 mm（区域）",
         "unit": "件",
@@ -159,6 +188,8 @@
         "id": "P05",
         "sku": "TAB",
         "name": "签到台",
+        "modelId": "checkout_counter_staff_return_43f1eea1088b8f92",
+        "modelName": "签到柜台 · 带侧柜",
         "material": "木结构",
         "spec": "1800×600 mm",
         "unit": "件",
@@ -170,6 +201,8 @@
         "id": "P06",
         "sku": "BAN",
         "name": "导视展板",
+        "modelId": "banner_bunting_0d8b521d52a7b684",
+        "modelName": "装饰横幅 · 彩旗",
         "material": "PVC",
         "spec": "1000×1800 mm",
         "unit": "㎡",

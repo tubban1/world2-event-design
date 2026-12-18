@@ -1,6 +1,6 @@
 import {getModel} from './model-catalog.mjs';
 // One canonical project snapshot; all money stored in integer fen and dimensions in mm.
-export const catalog=[{id:'STG',name:'模块舞台',material:'钢架 / 防滑板',unit:'㎡',price:18000},{id:'LED',name:'主背景屏',material:'LED P3',unit:'㎡',price:45000},{id:'CHR',name:'观众椅',material:'金属 / 布面',unit:'件',price:2800},{id:'TAB',name:'签到台',material:'木结构',unit:'件',price:36000},{id:'BAN',name:'导视展板',material:'PVC',unit:'㎡',price:9500},{id:'LGT',name:'灯光架',material:'铝合金',unit:'件',price:65000}];
+export const catalog=[{id:'STG',name:'模块舞台',material:'钢架 / 防滑板',unit:'㎡',price:18000},{id:'LED',name:'主背景屏',material:'LED P3',unit:'㎡',price:45000},{id:'CHR',name:'观众椅',material:'金属 / 布面',unit:'件',price:2800},{id:'TAB',name:'签到台',material:'木结构',unit:'件',price:36000},{id:'BAN',name:'导视展板',material:'PVC',unit:'㎡',price:9500},{id:'LGT',name:'灯光架',material:'铝合金',unit:'件',price:65000},{id:'SOF',name:'接待沙发',material:'木框 / 布面',unit:'件',price:48000},{id:'BEN',name:'休息长凳',material:'木 / 金属',unit:'件',price:16000},{id:'BOO',name:'展示展位',material:'铝框 / 展板',unit:'件',price:85000}];
 export const integer=(v,label,min=0,max=100000000)=>{if(!Number.isSafeInteger(v)||v<min||v>max)throw Error(label+'：无效整数');return v};
 const round=(n,d)=>(n+d/2n)/d;
 const num=n=>{if(n>BigInt(Number.MAX_SAFE_INTEGER))throw Error('金额超出范围');return Number(n)};

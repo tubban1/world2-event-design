@@ -1,0 +1,51 @@
+{
+  "schema": "interior.house.scene.v1",
+  "ok": true,
+  "scope": "house",
+  "status": "geometry_validated_only",
+  "saved": false,
+  "levels": [
+    {
+      "id": "floor",
+      "gross_area_m2": 108,
+      "outline_cm": [
+        [
+          0,
+          0
+        ],
+        [
+          1200,
+          0
+        ],
+        [
+          1200,
+          900
+        ],
+        [
+          0,
+          900
+        ]
+      ],
+      "shape": {
+        "family": "orthogonal_convex",
+        "segments": 4,
+        "curved_segments": 0,
+        "non_orthogonal": false,
+        "non_axis_aligned": false,
+        "concave": false,
+        "has_curves": false
+      },
+      "voids": [],
+      "fixed_obstacles": [],
+      "room_graph": {
+        "rooms": [
+          {
+            "id": "hall"
+          }
+        ],
+        "partition_count": 0
+      },
+      "facade_openings": []
+    }
+  ]
+}
