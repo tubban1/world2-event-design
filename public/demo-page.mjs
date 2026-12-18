@@ -32,14 +32,15 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 let timer;
 el('copy').onclick=async()=>{
   clearTimeout(timer);
+  const notice=el('notice');
   try{
     await navigator.clipboard.writeText(agentPrompt(active));
-    el('notice').textContent='已复制第 '+active+' 题提示词';
+    notice.textContent='已复制第 '+active+' 题提示词';
   }catch{
     const range=document.createRange();
     range.selectNodeContents(el('prompt'));
     getSelection().removeAllRanges();getSelection().addRange(range);
-    el('notice').textContent='已选中提示词，请手动复制';
+    notice.textContent='已选中提示词，请手动复制';
   }
-  timer=setTimeout(()=>el('notice').textContent='',2300);
+  timer=setTimeout(()=>notice.textContent='',2300);
 };
