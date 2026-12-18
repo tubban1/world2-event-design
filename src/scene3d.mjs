@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {scenePlan,allowedAssets,assetDefaults} from '../public/scene-plan.mjs';
+import manifest from '../public/catalog/interior-assets.json';
+export const modelOptions=sku=>allowedAssets(sku,manifest.assets);
+export {assetDefaults};
+const cache=new Map(),loader=new GLTFLoader();
+function loadAsset(id){if(!cache.has(id)){const a=manifest.assets.find(x=>x.id===id);if(!a)return Promise.reject(Error('未知模型'));cache.set(id,loader.loadAsync(a.public_url).then(g=>g.scene));cache.get(id).catch(()=>cache.delete(id))}return cache.get(id)}
+const m=v=>v/1000;
+export function mountScene(root,p,{onSelect=()=>{}}={}){
+ let disposed=false,frame,renderer;
+ const status=root.querySelector('[data-scene-status]'),host=root.querySelector('[data-scene-canvas]');const plan=scenePlan(p,manifest.assets);
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});}catch(e){status.textContent='WebGL 不可用，请使用上方平面示意图';return ()=>{}}
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0xe5e9e5);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','可旋转活动三维场景');
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.1,300),controls=new OrbitControls(camera,renderer.domElement);const W=m(p.width),D=m(p.depth),radius=Math.max(W,D);camera.position.set(W*.9+3,radius*.85+3,D*1.15+3);controls.target.set(W/2,0,D/2);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2-.03;controls.minDistance=2;controls.maxDistance=radius*4;controls.update();
+ scene.add(new THREE.HemisphereLight(0xffffff,0x6c7267,2.2));let light=new THREE.DirectionalLight(0xfff2df,3);light.position.set(-W/2,radius*1.8,D);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-radius;light.shadow.camera.right=radius;light.shadow.camera.top=radius;light.shadow.camera.bottom=-radius;light.shadow.camera.far=radius*5;light.target.position.set(W/2,0,D/2);scene.add(light,light.target);
+ const ownGeo=[],ownMat=[],mk=(w,h,d,color)=>{let g=new THREE.BoxGeometry(w,h,d),mat=new THREE.MeshStandardMaterial({color,roughness:.75});ownGeo.push(g);ownMat.push(mat);return new THREE.Mesh(g,mat)};
+ let floor=mk(W,.1,D,0xd4d8cf);floor.position.set(W/2,-.06,D/2);floor.receiveShadow=true;scene.add(floor);
+ const groups=new Map();let loaded=0,failed=0;const total=plan.filter(o=>o.assetId).length;function report(){status.textContent=total?'真实 GLB 实例 '+loaded+'/'+total+(failed?' · '+failed+' 加载失败，显示尺寸代理':'')+(loaded+failed<total?' · 加载中':''):'当前为参数化几何';root.dataset.gltfLoaded=String(loaded);root.dataset.gltfFailed=String(failed);root.dataset.gltfTotal=String(total)}
+ for(const o of plan){let group=new THREE.Group();group.userData.pointId=o.id;group.position.set(m(o.x+o.w/2),0,m(o.y+o.d/2));scene.add(group);if(!groups.has(o.id))groups.set(o.id,[]);groups.get(o.id).push(group);
+ let proxy=mk(m(o.w),m(o.height),m(o.d),o.color);proxy.position.y=m(o.height)/2;proxy.castShadow=true;proxy.receiveShadow=true;group.add(proxy);
+ if(o.assetId)loadAsset(o.assetId).then(source=>{if(disposed)return;let clone=source.clone(true),box=new THREE.Box3().setFromObject(clone),size=box.getSize(new THREE.Vector3());if(!size.x||!size.y||!size.z)throw Error('空模型');const sx=m(o.w)/size.x,sy=m(o.height)/size.y,sz=m(o.d)/size.z,scale=Math.min(sx,sy,sz);clone.scale.multiplyScalar(scale);box.setFromObject(clone);const center=box.getCenter(new THREE.Vector3());clone.position.add(new THREE.Vector3(-center.x,-box.min.y,-center.z));clone.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});group.remove(proxy);group.add(clone);loaded++;report()}).catch(()=>{if(!disposed){failed++;report()}});
+ }report();
+ const resize=()=>{let w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(host);resize();
+ const ray=new THREE.Raycaster(),pos=new THREE.Vector2();let start;renderer.domElement.addEventListener('pointerdown',e=>start=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!start||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;let r=renderer.domElement.getBoundingClientRect();pos.set(2*(e.clientX-r.left)/r.width-1,-2*(e.clientY-r.top)/r.height+1);ray.setFromCamera(pos,camera);for(const hit of ray.intersectObjects([...groups.values()].flat(),true)){let n=hit.object;while(n&&!n.userData.pointId)n=n.parent;if(n){onSelect(n.userData.pointId);break}}});
+ const tick=()=>{if(disposed)return;controls.update();renderer.render(scene,camera);frame=requestAnimationFrame(tick)};tick();
+ return ()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();for(const v of ownGeo)v.dispose();for(const v of ownMat)v.dispose();renderer.dispose();renderer.domElement.remove()};
+}
+

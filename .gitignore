@@ -5,3 +5,4 @@ node_modules/
 .DS_Store
 *.log
 
+public/scene3d.bundle.mjs
