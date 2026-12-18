@@ -30,7 +30,7 @@ assert(health.ok)
 const home=await fetch(url).then(r=>r.text())
 assert(home.includes('安装并试用'))
 const list = await rpc('tools/list',{})
-assert.equal(list.result.tools.length,17)
+assert.equal(list.result.tools.length,23)
 const resourceUri=list.result.tools.find(t=>t.name==='generate_layout')._meta.ui.resourceUri
 const resource=await rpc('resources/read',{uri:resourceUri})
 assert(resource.result.contents[0].text.includes('施工验收'))
