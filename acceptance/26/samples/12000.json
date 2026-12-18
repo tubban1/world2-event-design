@@ -1,6 +1,6 @@
 {
   "project": {
-    "id": "34af60e9-5e61-4d5e-a21f-eda78a892dd0",
+    "id": "903e6050-d380-4cc2-8042-33234f7b137d",
     "name": "虚构展示厅",
     "width": 12000,
     "depth": 9000,
@@ -127,18 +127,18 @@
         "sku": "LED",
         "name": "主背景屏",
         "material": "LED P3",
-        "spec": "5280×300 mm",
+        "spec": "5280×3000 mm",
         "unit": "㎡",
-        "quantity": 1.584,
+        "quantity": 15.84,
         "price": 45000,
-        "amount": 71280
+        "amount": 712800
       },
       {
         "id": "P03",
         "sku": "CHR",
         "name": "观众椅",
         "material": "金属 / 布面",
-        "spec": "4500×3060 mm",
+        "spec": "4500×3060 mm（区域）",
         "unit": "件",
         "quantity": 18,
         "price": 2800,
@@ -149,7 +149,7 @@
         "sku": "CHR",
         "name": "观众椅",
         "material": "金属 / 布面",
-        "spec": "4500×3060 mm",
+        "spec": "4500×3060 mm（区域）",
         "unit": "件",
         "quantity": 18,
         "price": 2800,
@@ -171,17 +171,17 @@
         "sku": "BAN",
         "name": "导视展板",
         "material": "PVC",
-        "spec": "1000×400 mm",
+        "spec": "1000×1800 mm",
         "unit": "㎡",
-        "quantity": 0.4,
+        "quantity": 1.8,
         "price": 9500,
-        "amount": 3800
+        "amount": 17100
       }
     ],
-    "subtotal": 400059,
+    "subtotal": 1054879,
     "taxRate": 600,
-    "tax": 24004,
-    "total": 424063,
-    "upper": "肆仟贰佰肆拾元陆角叁分"
+    "tax": 63293,
+    "total": 1118172,
+    "upper": "壹万壹仟壹佰捌拾壹元柒角贰分"
   }
 }
