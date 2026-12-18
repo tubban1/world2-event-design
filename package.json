@@ -1,0 +1,14 @@
+{
+  "name": "world2-event-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node --check public/core.mjs && node --check public/app.mjs && node --check api/mcp.mjs"
+  }
+}
