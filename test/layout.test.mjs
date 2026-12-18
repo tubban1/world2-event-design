@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {generateLayout,validateLayout,previewGeometry} from '../public/layout.mjs';import {quote} from '../public/core.mjs';for(let [width,depth] of [[18000,12000],[12000,9000]])test('venue '+width,()=>{let p=generateLayout({width,depth});assert.deepEqual(validateLayout(p),[]);assert.equal(previewGeometry(p).length,quote(p).rows.length);p.points[0].w=width;assert.ok(validateLayout(p).length);assert.notEqual(quote(p).total,0)});
+
