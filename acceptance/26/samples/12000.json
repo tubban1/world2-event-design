@@ -1,0 +1,187 @@
+{
+  "project": {
+    "id": "34af60e9-5e61-4d5e-a21f-eda78a892dd0",
+    "name": "虚构展示厅",
+    "width": 12000,
+    "depth": 9000,
+    "tax": 600,
+    "brief": "",
+    "points": [
+      {
+        "sku": "STG",
+        "x": 3360,
+        "y": 800,
+        "w": 5280,
+        "d": 1980,
+        "count": 1,
+        "id": "P01"
+      },
+      {
+        "sku": "LED",
+        "x": 3360,
+        "y": 300,
+        "w": 5280,
+        "d": 300,
+        "count": 1,
+        "id": "P02"
+      },
+      {
+        "sku": "CHR",
+        "x": 900,
+        "y": 3680,
+        "w": 4500,
+        "d": 3060,
+        "count": 18,
+        "id": "P03"
+      },
+      {
+        "sku": "CHR",
+        "x": 6600,
+        "y": 3680,
+        "w": 4500,
+        "d": 3060,
+        "count": 18,
+        "id": "P04"
+      },
+      {
+        "sku": "TAB",
+        "x": 500,
+        "y": 7900,
+        "w": 1800,
+        "d": 600,
+        "count": 1,
+        "id": "P05"
+      },
+      {
+        "sku": "BAN",
+        "x": 10200,
+        "y": 7900,
+        "w": 1000,
+        "d": 400,
+        "count": 1,
+        "id": "P06"
+      }
+    ],
+    "prices": [
+      {
+        "id": "STG",
+        "name": "模块舞台",
+        "material": "钢架 / 防滑板",
+        "unit": "㎡",
+        "price": 18000
+      },
+      {
+        "id": "LED",
+        "name": "主背景屏",
+        "material": "LED P3",
+        "unit": "㎡",
+        "price": 45000
+      },
+      {
+        "id": "CHR",
+        "name": "观众椅",
+        "material": "金属 / 布面",
+        "unit": "件",
+        "price": 2800
+      },
+      {
+        "id": "TAB",
+        "name": "签到台",
+        "material": "木结构",
+        "unit": "件",
+        "price": 36000
+      },
+      {
+        "id": "BAN",
+        "name": "导视展板",
+        "material": "PVC",
+        "unit": "㎡",
+        "price": 9500
+      },
+      {
+        "id": "LGT",
+        "name": "灯光架",
+        "material": "铝合金",
+        "unit": "件",
+        "price": 65000
+      }
+    ],
+    "checks": {},
+    "revision": 1
+  },
+  "quote": {
+    "rows": [
+      {
+        "id": "P01",
+        "sku": "STG",
+        "name": "模块舞台",
+        "material": "钢架 / 防滑板",
+        "spec": "5280×1980 mm",
+        "unit": "㎡",
+        "quantity": 10.4544,
+        "price": 18000,
+        "amount": 188179
+      },
+      {
+        "id": "P02",
+        "sku": "LED",
+        "name": "主背景屏",
+        "material": "LED P3",
+        "spec": "5280×300 mm",
+        "unit": "㎡",
+        "quantity": 1.584,
+        "price": 45000,
+        "amount": 71280
+      },
+      {
+        "id": "P03",
+        "sku": "CHR",
+        "name": "观众椅",
+        "material": "金属 / 布面",
+        "spec": "4500×3060 mm",
+        "unit": "件",
+        "quantity": 18,
+        "price": 2800,
+        "amount": 50400
+      },
+      {
+        "id": "P04",
+        "sku": "CHR",
+        "name": "观众椅",
+        "material": "金属 / 布面",
+        "spec": "4500×3060 mm",
+        "unit": "件",
+        "quantity": 18,
+        "price": 2800,
+        "amount": 50400
+      },
+      {
+        "id": "P05",
+        "sku": "TAB",
+        "name": "签到台",
+        "material": "木结构",
+        "spec": "1800×600 mm",
+        "unit": "件",
+        "quantity": 1,
+        "price": 36000,
+        "amount": 36000
+      },
+      {
+        "id": "P06",
+        "sku": "BAN",
+        "name": "导视展板",
+        "material": "PVC",
+        "spec": "1000×400 mm",
+        "unit": "㎡",
+        "quantity": 0.4,
+        "price": 9500,
+        "amount": 3800
+      }
+    ],
+    "subtotal": 400059,
+    "taxRate": 600,
+    "tax": 24004,
+    "total": 424063,
+    "upper": "肆仟贰佰肆拾元陆角叁分"
+  }
+}
