@@ -1,3 +1,5 @@
+import {scenePlan} from '../public/scene-plan.mjs';
+import assetManifest from '../public/catalog/interior-assets.json' with {type:'json'};
 import {principal} from './principal.mjs';
 import {projectStore} from './project-store.mjs';
 import {eventApp, appUri, appMime} from './event-app.mjs';
@@ -11,7 +13,7 @@ const definitions=[
 ['create_project','创建可编辑的活动项目',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},tax:{type:'integer'},brief:{type:'string'}}),a=>createProject(a)],
 ['generate_layout','生成带尺寸的活动布置方案',schema({name:{type:'string'},width:{type:'integer'},depth:{type:'integer'},brief:{type:'string'},tax:{type:'integer'},prices:{type:'array'}}),a=>generateLayout(a)],
 ['validate_layout','校验空间几何及物料清单',schema({project},['project']),a=>({errors:validateLayout(a.project)})],
-['render_preview','生成精确几何示意预览（非实景照片）',schema({project},['project']),a=>({label:'示意',geometry:previewGeometry(a.project),interiorBrief:interiorBrief(a.project),visualSceneParts:visualParts(a.project)})],
+['render_preview','生成精确几何示意预览（非实景照片）',schema({project},['project']),a=>{let errors=validateLayout(a.project);if(errors.length)throw Error(errors.join('；'));let instances=scenePlan(a.project,assetManifest.assets);let ids=new Set(instances.map(x=>x.assetId).filter(Boolean));return {label:'三维设计示意（非实景照片）',geometry:previewGeometry(a.project),instances,assets:assetManifest.assets.filter(x=>ids.has(x.id)),interiorBrief:interiorBrief(a.project),visualSceneParts:visualParts(a.project)}}],
 ['list_materials','根据点位生成带价格的物料清单',schema({project},['project']),a=>materials(a.project)],
 ['calculate_quote','精确计算人民币报价（单位：分）',schema({project},['project']),a=>quote(a.project)],
 ['check_quote','核对报价与点位清单的差异',schema({project,candidate:object},['project','candidate']),a=>({errors:checkQuote(a.project,a.candidate)})],

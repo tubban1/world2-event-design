@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {scenePlan,allowedAssets,assetDefaults} from '../public/scene-plan.mjs';
 import manifest from '../public/catalog/interior-assets.json';
-export const modelOptions=sku=>allowedAssets(sku,manifest.assets);
+export const modelOptions=sku=>allowedAssets(sku);
 export {assetDefaults};
 const cache=new Map(),loader=new GLTFLoader();
 function loadAsset(id){if(!cache.has(id)){const a=manifest.assets.find(x=>x.id===id);if(!a)return Promise.reject(Error('未知模型'));cache.set(id,loader.loadAsync(a.public_url).then(g=>g.scene));cache.get(id).catch(()=>cache.delete(id))}return cache.get(id)}
@@ -19,7 +19,11 @@ export function mountScene(root,p,{onSelect=()=>{}}={}){
  let floor=mk(W,.1,D,0xd4d8cf);floor.position.set(W/2,-.06,D/2);floor.receiveShadow=true;scene.add(floor);
  const groups=new Map();let loaded=0,failed=0;const total=plan.filter(o=>o.assetId).length;function report(){status.textContent=total?'真实 GLB 实例 '+loaded+'/'+total+(failed?' · '+failed+' 加载失败，显示尺寸代理':'')+(loaded+failed<total?' · 加载中':''):'当前为参数化几何';root.dataset.gltfLoaded=String(loaded);root.dataset.gltfFailed=String(failed);root.dataset.gltfTotal=String(total)}
  for(const o of plan){let group=new THREE.Group();group.userData.pointId=o.id;group.position.set(m(o.x+o.w/2),0,m(o.y+o.d/2));scene.add(group);if(!groups.has(o.id))groups.set(o.id,[]);groups.get(o.id).push(group);
- let proxy=mk(m(o.w),m(o.height),m(o.d),o.color);proxy.position.y=m(o.height)/2;proxy.castShadow=true;proxy.receiveShadow=true;group.add(proxy);
+ let w=m(o.w),h=m(o.height),d=m(o.d),proxy=new THREE.Group();const part=(aw,ah,ad,x,y,z,color)=>{const mesh=mk(aw,ah,ad,color);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;proxy.add(mesh)};
+ if(o.sku==='STG'){part(w,h*.82,d,0,h*.41,0,0x383b3c);part(w,h*.18,d,0,h*.91,0,0x9aa2a4);for(let i=1;i<4;i++)part(.018,h*.04,d*.997,-w/2+w*i/4,h*.982,0,0xb8c3c5)}
+ else if(o.sku==='LED'){part(w,h,d,0,h/2,0,0x151d26);part(w*.98,h*.96,Math.min(.018,d*.15),0,h/2,d/2-.01,0x254e70);for(let i=1;i<4;i++)part(.008,h*.95,.008,-w/2+w*i/4,h/2,d/2-.002,0x38658c)}
+ else if(o.sku==='LGT'){const r=Math.min(w,d,.12),span=Math.max(r,w-r);for(let x of [-span/2,span/2]){part(r,h,r,x,h/2,0,0x9ea7ac);part(r*1.5,.06,d,x,.03,0,0x5a6066)}part(w,r,r,0,h-r/2,0,0x9ea7ac);for(let i=0;i<3;i++)part(Math.min(w/5,.24),.22,Math.min(d,.24),-w*.28+i*w*.28,h-r-.11,0,0x252b2d)}
+ else part(w,h,d,0,h/2,0,o.color);group.add(proxy);
  if(o.assetId)loadAsset(o.assetId).then(source=>{if(disposed)return;let clone=source.clone(true),box=new THREE.Box3().setFromObject(clone),size=box.getSize(new THREE.Vector3());if(!size.x||!size.y||!size.z)throw Error('空模型');const sx=m(o.w)/size.x,sy=m(o.height)/size.y,sz=m(o.d)/size.z,scale=Math.min(sx,sy,sz);clone.scale.multiplyScalar(scale);box.setFromObject(clone);const center=box.getCenter(new THREE.Vector3());clone.position.add(new THREE.Vector3(-center.x,-box.min.y,-center.z));clone.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});group.remove(proxy);group.add(clone);loaded++;report()}).catch(()=>{if(!disposed){failed++;report()}});
  }report();
  const resize=()=>{let w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};const observer=new ResizeObserver(resize);observer.observe(host);resize();
