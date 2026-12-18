@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS event_projects (owner_id text NOT NULL, project_id uuid NOT NULL, revision integer NOT NULL CHECK (revision > 0), snapshot jsonb NOT NULL CHECK (jsonb_typeof(snapshot) = 'object'), created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(owner_id, project_id, revision));
