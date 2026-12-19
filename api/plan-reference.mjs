@@ -2,12 +2,25 @@ import {deflateSync} from 'node:zlib';
 import {palette} from '../public/layout.mjs';
 import {flowRoute} from '../public/flow-route.mjs';
 
+function referenceDimensions(project){
+  const scale=900/Math.max(project.width,project.depth),pad=36;
+  return {scale,pad,width:Math.round(project.width*scale)+pad*2,height:Math.round(project.depth*scale)+pad*2};
+}
+
+// Match the entire reference canvas, including its margins. Keep the longest
+// edge below the previous 1024 px setting and align sizes to 16 px.
+export function effectImageSize(project){
+  const {width,height}=referenceDimensions(project);
+  const scale=896/Math.max(width,height);
+  const dimension=value=>Math.max(16,Math.round(value*scale/16)*16);
+  return `${dimension(width)}x${dimension(height)}`;
+}
+
 // Server-side raster reference for MCP clients that only submit a project.
 // The browser sends its actual rendered SVG as PNG instead.
 export function planReference(project){
   const {width,depth}=project;
-  const scale=900/Math.max(width,depth),pad=36;
-  const w=Math.round(width*scale)+pad*2,h=Math.round(depth*scale)+pad*2;
+  const {scale,pad,width:w,height:h}=referenceDimensions(project);
   const pixels=Buffer.alloc(w*h*3,244);
   const set=(x,y,color)=>{
     if(x<0||y<0||x>=w||y>=h)return;

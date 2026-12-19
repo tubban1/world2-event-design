@@ -1,7 +1,7 @@
 import {createProject,catalog,quote} from '../public/core.mjs';
 import {validateLayout,previewGeometry} from '../public/layout.mjs';
 import {flowRoute} from '../public/flow-route.mjs';
-import {encodePlanSpec} from './plan-reference.mjs';
+import {encodePlanSpec,effectImageSize} from './plan-reference.mjs';
 
 import {config,modelRequest,imageInput,parseJson,editAiImage} from './model-client.mjs';
 const system=`你是活动空间设计师。只返回 JSON，无代码块。使用毫米和人民币分，税率基点（6%=600）。根据用户提示词、可能附带的场地图及明确标注，制定方案。不得把无法读出的尺寸伪称实测；缺失尺寸使用合理示例并在 assumptions 标记需确认。固定障碍为矩形；入口在边缘。坐标原点左上，x向右，y向下。可移动点位矩形须不相互碰撞、保持在场地内、保留连续通道。对座位数量必须满足用户要求；同一区域的观众椅以 CHR 矩形整体分组，count 为区域内座位数，会议场地优先2–4组，保证区域大小与席数匹配。非座位物料count=1且独立点位。LED 为竖直背景屏，平面深度通常300毫米，计价立面高3000毫米；BAN 导视板平面深度通常400毫米，计价立面高1800毫米，避免把立面高度当成平面进深。仅使用以下物料编码及价目表：${JSON.stringify(catalog)}。JSON 格式：{"name":"活动名称","width":18000,"depth":12000,"tax":600,"brief":"包含明确人数或展会类型","summary":"中文方案说明和动线逻辑","assumptions":["尺寸来源/假设"],"obstacles":[{"id":"O1","x":0,"y":0,"w":300,"d":300}],"entry":{"x":9000,"y":11500},"points":[{"sku":"STG","x":5000,"y":800,"w":6000,"d":2500,"count":1}]}. points 包含全部实际物料点位，尺寸为正整数，位置为非负整数，合理通道。若用户提供了场地图，尊重明确标注。不要输出报价金额，程序精算。服务仅生成示意，不能认证施工安全。`;
@@ -60,6 +60,7 @@ export async function generateEffectImage(project,{prompt=defaultEffectPrompt,re
   if(referenceImage)imageInput(referenceImage);
   const referenceUrl='https://event.world2.co/api/plan-image?spec='+encodePlanSpec(project);
   const instruction='你是一名专业活动空间效果图设计师。请把附带的现版二维平面点位图转成最终完成的活动布置效果图。该平面图是空间位置的权威参考，彩色矩形对应物料，绿色虚线表示人流动线，不要把虚线绘制在地面上。保持各物件的相对位置、朝向、数量和主要尺寸，不要额外增加或删除物料。场地：'+project.width+' × '+project.depth+' mm。活动需求：'+String(project.brief||'活动布置').slice(0,500)+'。场地图观察：'+String(project.imageObservation||'无').slice(0,500)+'。左上为坐标原点，x向右，y向下。精确点位数据：'+JSON.stringify(geometry)+'。用户补充视觉要求：'+prompt.trim()+'。效果图应体现活动搭建完成后的成品，非实景照片。';
-  const result=await editAiImage(instruction,referenceUrl);
-  return {...result,label:'AI 效果示意 · 非实景',revision:project.revision,referenceUsed:true,referenceSource:'current-project-plan',referenceUrl,prompt:prompt.trim()};
+  const size=effectImageSize(project);
+  const result=await editAiImage(instruction+'。输出横纵构图须遵循参考平面图，目标画布宽高为 '+size.replace('x',' × ')+' 像素，完整容纳规划区域。',referenceUrl,size);
+  return {...result,label:'AI 效果示意 · 非实景',revision:project.revision,referenceUsed:true,referenceSource:'current-project-plan',referenceUrl,prompt:prompt.trim(),requestedSize:size};
 }
