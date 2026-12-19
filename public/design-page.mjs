@@ -2,6 +2,7 @@ import {catalog,quote} from './core.mjs';
 import {validateLayout,previewGeometry,label,palette,generateLayout} from './layout.mjs';
 import {flowRoute} from './flow-route.mjs';
 import {drawEventEffect} from './event-effect.mjs';
+import {requestEffectImage} from './effect-image-client.mjs';
 
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 let project=null, selected='', imageData='', imageResult=null, generation=0, drag=null;
@@ -192,13 +193,15 @@ async function renderAI(current=generation){
     $('plan-reference-preview').src=referenceImage;
     $('plan-reference-figure').hidden=false;
     $('plan-reference-caption').textContent='本次提交给图片模型的平面点位图 · 版本 '+revision;
-    const result=await call('generate_effect_image',{project:snapshot,prompt,referenceImage});
+    const result=await requestEffectImage({project:snapshot,prompt,referenceImage},elapsed=>{
+      if(current===generation)message('image-status','图片模型正在生成完整会场效果图 · 已等待 '+elapsed+' 秒');
+    });
     if(current!==generation)return;
     if(result.referenceUrl){$('plan-reference-preview').src=result.referenceUrl;$('plan-reference-caption').textContent='本次模型实际引用的同源平面图 · 版本 '+revision;}
     imageResult=result;$('ai-image').src=result.image;$('ai-original').href=result.image;$('ai-figure').hidden=false;
     const currentImage=project.revision===revision&&$('effect-prompt').value.trim()===prompt;
     message('image-status',currentImage?'图生图效果已生成 · 已引用当前平面点位图':'该图对应之前的设计版本或提示词，请重新生成。',!currentImage);
-  }catch(e){if(current===generation)message('image-status','AI 效果图生成失败：'+e.message+'。精确三维示意仍可查看。',true)}
+  }catch(e){if(current===generation)message('image-status','AI 效果图生成失败：'+(e instanceof TypeError?'网络连接中断，请重新生成。':e.message)+' 精确三维示意仍可查看。',true)}
   finally{$('rerender').disabled=false}
 }
 $('rerender').onclick=()=>renderAI();

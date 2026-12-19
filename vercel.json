@@ -29,7 +29,10 @@
   ],
   "functions": {
     "api/mcp.mjs": {
-      "maxDuration": 180
+      "maxDuration": 300
+    },
+    "api/effect-image.mjs": {
+      "maxDuration": 300
     }
   }
 }

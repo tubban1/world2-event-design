@@ -57,7 +57,7 @@ export async function editAiImage(prompt,reference,size){
   if(!c.imageModel)throw Error('服务端图片模型尚未配置');
   if(typeof reference!=='string'||!reference.startsWith('https://event.world2.co/api/plan-image?spec='))throw Error('缺少有效的实时平面图地址');
   const result=await modelRequest('/images/edits',{model:c.imageModel,prompt,
-    images:[{image_url:reference}],size,n:1},170000);
+    images:[{image_url:reference}],size,n:1},240000);
   const image=result.data?.[0];
   if(image?.b64_json&&image.b64_json.length<=2000000)return {image:'data:image/png;base64,'+image.b64_json,model:c.imageModel};
   if(typeof image?.url==='string'&&/^https:\/\//.test(image.url))return {image:image.url,model:c.imageModel};

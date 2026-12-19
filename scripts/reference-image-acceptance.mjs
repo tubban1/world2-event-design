@@ -13,11 +13,10 @@ try{
  const requests=[];
  // Controlled image result only to verify exact frontend input and revision changes
  // without spending two model generations. Provider has a separate real test.
- await page.route('**/mcp',async route=>{
-   const body=route.request().postDataJSON();
-   if(body.params?.name!=='generate_effect_image')return route.continue();
-   const args=body.params.arguments;requests.push(args);
-   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({jsonrpc:'2.0',id:1,result:{structuredContent:{image:url+'/demo-assets/inspection-design-concept.jpg',referenceUsed:true,referenceSource:'current-plan-image',revision:args.project.revision,prompt:args.prompt}}})});
+ await page.route('**/api/effect-image',async route=>{
+   const args=route.request().postDataJSON();requests.push(args);
+   const result={image:url+'/demo-assets/inspection-design-concept.jpg',referenceUsed:true,referenceSource:'current-plan-image',revision:args.project.revision,prompt:args.prompt};
+   await route.fulfill({status:200,contentType:'application/x-ndjson',body:JSON.stringify({type:'progress',elapsed:5})+'\n'+JSON.stringify({type:'result',result})+'\n'});
  });
  await page.goto(url+'/design.html');
  await page.click('#load-example');

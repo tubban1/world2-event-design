@@ -52,6 +52,16 @@ export async function designEvent({prompt,image,prices}){
   return {...project,designSummary:summary,assumptions,model:c.model,route,quote:quote(project),geometry:previewGeometry(project),diagramLabel:'三维示意 · 非实景',imageProvided:!!photo,imageObservation:observation};
 }
 export const defaultEffectPrompt='生成已经完成活动布置的最终室内效果图。专业活动视觉设计，完整会场的斜上方广角视角，可见舞台、背景屏、座位、签到台、导视及其他已规划物料，屏幕呈现与当前活动主题相符的视觉内容，舞台完成包装，灯光开启，所有规划物料完成安装；真实材质与精致装饰，构图干净，适合向客户展示。';
+export function effectSpatialConstraints(project){
+  const {width,depth}=project;
+  const points=project.points.map(p=>({id:p.id,左墙净距:p.x,右墙净距:width-p.x-p.w,前墙净距:p.y,后墙净距:depth-p.y-p.d,占场宽百分比:Math.round(p.w/width*100)}));
+  const seats=project.points.filter(p=>p.sku==='CHR');
+  const gaps=[];
+  for(const left of seats)for(const right of seats){
+    if(left.x+left.w<=right.x&&left.y<right.y+right.d&&right.y<left.y+left.d)gaps.push({点位:[left.id,right.id],中间通道净宽:right.x-left.x-left.w});
+  }
+  return '【空间构图硬约束，单位毫米】每个物料距四面墙的净距离和横向占比：'+JSON.stringify(points)+'。同排座席间距：'+JSON.stringify(gaps)+'。使用高位俯视、近正交或弱透视的全场建筑效果图，沿平面图原方向，舞台在图上方，入口侧在下方。场地四边界及四角全部入镜，左右边缘保留原图空地，显示从侧墙到物料的完整可见地面。严格保留各座席组的横向占比、侧走道与中央走道净宽，物料间空地保持为空；禁止放大座席、拉宽舞台、缩窄场地或裁掉两侧及前后边界。构图优先完整展示场地几何和实际留空，其次才是装饰效果。';
+}
 export async function generateEffectImage(project,{prompt=defaultEffectPrompt,referenceImage}={}){
   const errors=validateLayout(project);if(errors.length)throw Error(errors.join('；'));
   if(typeof prompt!=='string'||!prompt.trim()||prompt.length>3000)throw Error('请输入1–3000字效果图提示词');
@@ -61,6 +71,6 @@ export async function generateEffectImage(project,{prompt=defaultEffectPrompt,re
   const referenceUrl='https://event.world2.co/api/plan-image?spec='+encodePlanSpec(project);
   const instruction='你是一名专业活动空间效果图设计师。请把附带的现版二维平面点位图转成最终完成的活动布置效果图。该平面图是空间位置的权威参考，彩色矩形对应物料，绿色虚线表示人流动线，不要把虚线绘制在地面上。保持各物件的相对位置、朝向、数量和主要尺寸，不要额外增加或删除物料。场地：'+project.width+' × '+project.depth+' mm。活动需求：'+String(project.brief||'活动布置').slice(0,500)+'。场地图观察：'+String(project.imageObservation||'无').slice(0,500)+'。左上为坐标原点，x向右，y向下。精确点位数据：'+JSON.stringify(geometry)+'。用户补充视觉要求：'+prompt.trim()+'。效果图应体现活动搭建完成后的成品，非实景照片。';
   const size=effectImageSize(project);
-  const result=await editAiImage(instruction+'。输出横纵构图须遵循参考平面图，目标画布宽高为 '+size.replace('x',' × ')+' 像素，完整容纳规划区域。',referenceUrl,size);
+  const result=await editAiImage(instruction+'。'+effectSpatialConstraints(project)+' 输出横纵构图须遵循参考平面图，目标画布宽高为 '+size.replace('x',' × ')+' 像素，完整容纳规划区域。',referenceUrl,size);
   return {...result,label:'AI 效果示意 · 非实景',revision:project.revision,referenceUsed:true,referenceSource:'current-project-plan',referenceUrl,prompt:prompt.trim(),requestedSize:size};
 }
