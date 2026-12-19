@@ -84,8 +84,8 @@ function demo28(){
     project=recordInspection(project,{pointId:c.pointId,photo:source.photo,review:c.review,confirmed:true,notes:c.label});
   }
   return {
-    input:{venue:'A',reference:asset('inspection-reference.png','正常效果参考图（模拟）'),
-      cases:inspectionCases.map(c=>({...c,photo:asset('inspection-'+c.key+'.png','模拟现场照片')}))},
+    input:{venue:'A',reference:asset('inspection-reference.png','三维几何参考图（算法回归）'),
+      cases:inspectionCases.map(c=>({...c,photo:asset('inspection-'+c.key+'.png','三维几何差异测试图')}))},
     output:{comparisons,progress:progress(project)}
   };
 }

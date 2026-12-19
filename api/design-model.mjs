@@ -1,8 +1,9 @@
 import {createProject,catalog,quote} from '../public/core.mjs';
 import {validateLayout,previewGeometry} from '../public/layout.mjs';
 import {flowRoute} from '../public/flow-route.mjs';
+import {encodePlanSpec} from './plan-reference.mjs';
 
-import {config,modelRequest,imageInput,parseJson} from './model-client.mjs';
+import {config,modelRequest,imageInput,parseJson,editAiImage} from './model-client.mjs';
 const system=`你是活动空间设计师。只返回 JSON，无代码块。使用毫米和人民币分，税率基点（6%=600）。根据用户提示词、可能附带的场地图及明确标注，制定方案。不得把无法读出的尺寸伪称实测；缺失尺寸使用合理示例并在 assumptions 标记需确认。固定障碍为矩形；入口在边缘。坐标原点左上，x向右，y向下。可移动点位矩形须不相互碰撞、保持在场地内、保留连续通道。对座位数量必须满足用户要求；同一区域的观众椅以 CHR 矩形整体分组，count 为区域内座位数，会议场地优先2–4组，保证区域大小与席数匹配。非座位物料count=1且独立点位。LED 为竖直背景屏，平面深度通常300毫米，计价立面高3000毫米；BAN 导视板平面深度通常400毫米，计价立面高1800毫米，避免把立面高度当成平面进深。仅使用以下物料编码及价目表：${JSON.stringify(catalog)}。JSON 格式：{"name":"活动名称","width":18000,"depth":12000,"tax":600,"brief":"包含明确人数或展会类型","summary":"中文方案说明和动线逻辑","assumptions":["尺寸来源/假设"],"obstacles":[{"id":"O1","x":0,"y":0,"w":300,"d":300}],"entry":{"x":9000,"y":11500},"points":[{"sku":"STG","x":5000,"y":800,"w":6000,"d":2500,"count":1}]}. points 包含全部实际物料点位，尺寸为正整数，位置为非负整数，合理通道。若用户提供了场地图，尊重明确标注。不要输出报价金额，程序精算。服务仅生成示意，不能认证施工安全。`;
 function createValidated(raw,prompt,prices){
   if(!raw||typeof raw!=='object')throw Error('模型未返回结构化方案');
@@ -50,17 +51,15 @@ export async function designEvent({prompt,image,prices}){
   const route=flowRoute(project);
   return {...project,designSummary:summary,assumptions,model:c.model,route,quote:quote(project),geometry:previewGeometry(project),diagramLabel:'三维示意 · 非实景',imageProvided:!!photo,imageObservation:observation};
 }
-export async function generateEffectImage(project){
+export const defaultEffectPrompt='生成已经完成活动布置的最终室内效果图。专业活动视觉设计，完整会场的斜上方广角视角，可见舞台、背景屏、座位、签到台、导视及其他已规划物料，屏幕呈现与当前活动主题相符的视觉内容，舞台完成包装，灯光开启，所有规划物料完成安装；真实材质与精致装饰，构图干净，适合向客户展示。';
+export async function generateEffectImage(project,{prompt=defaultEffectPrompt,referenceImage}={}){
   const errors=validateLayout(project);if(errors.length)throw Error(errors.join('；'));
-  const c=config();if(!c.imageModel)throw Error('服务端效果图模型尚未配置');
+  if(typeof prompt!=='string'||!prompt.trim()||prompt.length>3000)throw Error('请输入1–3000字效果图提示词');
   const geometry=previewGeometry(project).map(({id,name,x,y,w,d,height,count})=>({id,name,x,y,w,d,height,count}));
-  const prompt='活动室内空间效果图，真实建筑可视化风格。场地宽 '+project.width+' mm，深 '+project.depth+' mm。需求：'+String(project.brief||'活动布置').slice(0,500)+'。场地图观察：'+String(project.imageObservation||'无').slice(0,500)+'。布局坐标从左上开始，x 向右 y 向下。请尽量遵循以下点位、尺寸及数量：'+JSON.stringify(geometry)+'。展示完整会场，斜上方广角视角，真实灯光，整洁专业，不要添加额外家具、文字或水印。此为设计氛围示意，精确点位以平面图为准。';
-  const result=await modelRequest('/images/generations',{model:c.imageModel,prompt,size:'1024x1024',n:1},105000);
-  const image=result.data?.[0];
-  if(image?.b64_json){
-    if(image.b64_json.length>2000000)throw Error('效果图数据过大，请重试');
-    return {image:'data:image/png;base64,'+image.b64_json,label:'AI 效果示意 · 非实景',model:c.imageModel,revision:project.revision};
-  }
-  if(typeof image?.url==='string'&&/^https:\/\//.test(image.url))return {image:image.url,label:'AI 效果示意 · 非实景',model:c.imageModel,revision:project.revision};
-  throw Error('图片模型未返回可用图片');
+  // The provider accepts HTTPS references; render from the same committed project geometry.
+  if(referenceImage)imageInput(referenceImage);
+  const referenceUrl='https://event.world2.co/api/plan-image?spec='+encodePlanSpec(project);
+  const instruction='你是一名专业活动空间效果图设计师。请把附带的现版二维平面点位图转成最终完成的活动布置效果图。该平面图是空间位置的权威参考，彩色矩形对应物料，绿色虚线表示人流动线，不要把虚线绘制在地面上。保持各物件的相对位置、朝向、数量和主要尺寸，不要额外增加或删除物料。场地：'+project.width+' × '+project.depth+' mm。活动需求：'+String(project.brief||'活动布置').slice(0,500)+'。场地图观察：'+String(project.imageObservation||'无').slice(0,500)+'。左上为坐标原点，x向右，y向下。精确点位数据：'+JSON.stringify(geometry)+'。用户补充视觉要求：'+prompt.trim()+'。效果图应体现活动搭建完成后的成品，非实景照片。';
+  const result=await editAiImage(instruction,referenceUrl);
+  return {...result,label:'AI 效果示意 · 非实景',revision:project.revision,referenceUsed:true,referenceSource:'current-project-plan',referenceUrl,prompt:prompt.trim()};
 }

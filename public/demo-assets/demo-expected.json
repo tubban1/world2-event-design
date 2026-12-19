@@ -987,7 +987,7 @@
       "venue": "A",
       "reference": {
         "path": "/demo-assets/inspection-reference.png",
-        "title": "正常效果参考图（模拟）"
+        "title": "三维几何参考图（算法回归）"
       },
       "cases": [
         {
@@ -997,7 +997,7 @@
           "label": "符合设计，预置人工确认",
           "photo": {
             "path": "/demo-assets/inspection-complete.png",
-            "title": "模拟现场照片"
+            "title": "三维几何差异测试图"
           }
         },
         {
@@ -1007,7 +1007,7 @@
           "label": "整面背景屏缺失，预置人工确认不符",
           "photo": {
             "path": "/demo-assets/inspection-mismatch.png",
-            "title": "模拟现场照片"
+            "title": "三维几何差异测试图"
           }
         },
         {
@@ -1017,7 +1017,7 @@
           "label": "右侧观众席缺项，预置人工确认缺项",
           "photo": {
             "path": "/demo-assets/inspection-missing.png",
-            "title": "模拟现场照片"
+            "title": "三维几何差异测试图"
           }
         }
       ]

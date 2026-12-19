@@ -42,8 +42,8 @@ export function renderDemo(data,{origin='',live=false}={}){
     outputs=panel('精确报价',totals(output.quote)+quoteRows(output.quote.rows))+
       panel('错漏核对',metrics([['错误数',output.detected+' / 5']])+table(['点位','检查项','错误值','正确值'],output.details.map(x=>[x.pointId,x.field,val(x,x.candidate),val(x,x.correct)])));
   }else if(order===28){
-    inputs=panel('同角度效果参考图',asset(input.reference))+
-      panel('固定模拟现场照片', '<div class="images three">'+input.cases.map(c=>asset({...c.photo,title:c.pointId+' · '+c.label})).join('')+'</div><p class="small">上述照片均为虚构场地的同角度模型渲染。人工确认结果已包含在固定演示输入中。</p>');
+    inputs=panel('三维几何参考图',asset(input.reference))+
+      panel('固定几何差异测试图', '<div class="images three">'+input.cases.map(c=>asset({...c.photo,title:c.pointId+' · '+c.label})).join('')+'</div><p class="small">此组为同类三维几何图像的算法回归样本。效果图与摄影式现场照片的真实模型对比请使用第28题智能体网页。人工确认结果已内置。</p>');
     const p=output.progress;
     outputs=panel('图像差异分析',table(['点位','色彩差异','空间差异','连续区域','局部变化密度','系统提示','预置人工确认'],output.comparisons.map(c=>[c.pointId,c.colorPercent+'%',c.spatialPercent+'%',c.regionPercent+'%',c.localPercent+'%',c.suggestion,state[c.confirmedReview]]))+
       '<p class="small">局部变化密度为差异最集中的 12×12 像素窗口占比；系统提示须结合人工复核。</p>')+

@@ -25,7 +25,7 @@ try{
      await page.locator('[data-row="0"][data-field="price"]').fill('200');await page.click('#recalc');assert((await page.locator('#result').innerText()).includes('1,865.60'));
    }
    if(order===28){
-     assert.equal(data.pointId,'P02');assert.equal(data.project.points.length,6);assert(data.difference.flag);assert(['mismatch','missing'].includes(data.suggestion));
+     assert.equal(data.pointId,'P02');assert.equal(data.project.points.length,6);assert.equal(data.comparisonMode,'semantic');assert(['mismatch','missing'].includes(data.suggestion));
      await page.selectOption('#review','mismatch');await page.click('#confirm');assert.match(await page.locator('#result').innerText(),/不符\s*1/);
      const [download]=await Promise.all([page.waitForEvent('download'),page.click('#download')]);await download.saveAs(out+'/progress.json');
    }

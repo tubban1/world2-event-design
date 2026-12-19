@@ -51,3 +51,16 @@ export async function makeAiImage(prompt){
   if(typeof image?.url==='string'&&/^https:\/\//.test(image.url))return {image:image.url,model:c.imageModel};
   throw Error('图片模型未返回可用图片');
 }
+
+export async function editAiImage(prompt,reference){
+  const c=config();
+  if(!c.imageModel)throw Error('服务端图片模型尚未配置');
+  if(typeof reference!=='string'||!reference.startsWith('https://event.world2.co/api/plan-image?spec='))throw Error('缺少有效的实时平面图地址');
+  const input=reference;
+  const result=await modelRequest('/images/edits',{model:c.imageModel,prompt,
+    images:[{image_url:input}],size:'1024x1024',n:1},170000);
+  const image=result.data?.[0];
+  if(image?.b64_json&&image.b64_json.length<=2000000)return {image:'data:image/png;base64,'+image.b64_json,model:c.imageModel};
+  if(typeof image?.url==='string'&&/^https:\/\//.test(image.url))return {image:image.url,model:c.imageModel};
+  throw Error('参考图生成模型未返回可用图片');
+}

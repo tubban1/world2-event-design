@@ -21,24 +21,24 @@ export async function quoteAgent({prompt,image,input}){
   return {order:27,...result,notes:parsed.notes||[]};
 }
 const inspectionSystem='你是活动施工验收助手。仅输出 JSON，基于用户明确的点位清单和图片观察，不编造现场事实。格式 {"name":"项目名称","points":[{"id":"P01","name":"舞台"}],"pointId":"P01","suggestion":"complete|mismatch|missing|pending","observations":["具体观察"],"uncertainties":["需人工确认事项"]}。只能建议符合、明显不符、缺项或待复核；无法判断时用 pending。不能仅凭照片确认施工安全。若有已提供的项目清单，不新增或改名。';
-export async function inspectAgent({prompt,reference,photo,project,pointId,referenceRgba,photoRgba}){
+export async function inspectAgent({prompt,reference,photo,project,pointId,referenceRgba,photoRgba,comparisonMode='semantic'}){
   const text=promptInput(prompt);imageInput(reference);imageInput(photo);
   if(!reference||!photo)throw Error('请同时提供效果参考图和现场照片');
   const selectedPoint=project?.points?.find(p=>p.id===pointId);
   const chosen=selectedPoint?'本次明确验收 '+pointId+' '+(selectedPoint.name||label(selectedPoint))+'，以此为准。':'';
-  const observation=await askVision('第一张图片为设计参考，第二张为施工现场。针对需求 '+text+'。'+chosen+'只比较可见构件、数量、位置、明显缺失与差异，无法辨认请明确。不要判断施工安全。',[reference,photo]);
+  const observation=await askVision('第一张图片为设计参考，第二张为施工现场。针对需求 '+text+'。'+chosen+'第一张可能是三维设计效果图或渲染图，第二张是摄影式现场照片；忽略渲染和摄影的画风、视角、光线、墙地材质差异，重点依据可见构件的存在、位置关系和明确缺失。被遮挡或视角之外不能判定为缺失。只比较可见构件、数量、位置、明显缺失与差异，无法辨认请明确。不要判断施工安全。',[reference,photo]);
   const parsed=await askJson(inspectionSystem,text+'\n图像观察：'+observation+(project?'\n已确认点位：'+JSON.stringify(project.points.map(p=>({id:p.id,name:p.name||label(p)})))+'\n此次点位：'+pointId:''));
   const p=project||inspectionProject(parsed);
   const selected=pointId||parsed.pointId;
   if(!p.points.some(x=>x.id===selected))throw Error('请选择有效的待验收点位');
   const review=['complete','mismatch','missing','pending'].includes(parsed.suggestion)?parsed.suggestion:'pending';
   let difference=null;
-  if(referenceRgba&&photoRgba){
+  if(comparisonMode==='pixel'&&referenceRgba&&photoRgba){
     const a=Buffer.from(referenceRgba,'base64'),b=Buffer.from(photoRgba,'base64');
     if(a.length===4096&&b.length===4096)difference=compareImages(imageFeatures(a),imageFeatures(b));
   }
   // A geometric difference flag can trigger further review, never auto-confirm acceptance.
-  return {order:28,project:p,pointId:selected,suggestion:difference?.flag&&review==='complete'?'mismatch':review,observations:parsed.observations||[],uncertainties:parsed.uncertainties||[],imageObservation:observation,difference,progress:inspectionReport(p)};
+  return {order:28,project:p,pointId:selected,comparisonMode,suggestion:comparisonMode==='pixel'&&difference?.flag&&review==='complete'?'mismatch':review,observations:parsed.observations||[],uncertainties:parsed.uncertainties||[],imageObservation:observation,difference,progress:inspectionReport(p)};
 }
 export function confirmInspection({project,pointId,photo,review,notes='',confirmed=false}){
   const p=recordInspection(project,{pointId,photo,review,notes,confirmed});

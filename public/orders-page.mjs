@@ -7,10 +7,10 @@ const $=id=>document.getElementById(id);
 const order=Number(new URLSearchParams(location.search).get('order'))||27;
 const config={
   27:{title:'物料清单与报价智能体',subtitle:'自然语言、报价表照片或 JSON，精确核价、人民币大写和点位漏项审校。',tool:'quote_event',sample:'请核算报价，税率6%。P01舞台：钢架，3×2米，1件，单价180元/平方米；P02观众椅：金属，500×500毫米，20把，单价28元/件。待核报价只含P01，数量5平方米、单价200元、金额1080元，税额100元，大写零元整。请检查五处错漏。',foot:'模型仅提取原始清单和候选报价，金额使用整数分精确核算。确认提取结果后再使用。'},
-  28:{title:'施工进度与现场验收智能体',subtitle:'输入施工要求及同角度参考图、现场照片，识别可见差异，人工确认记录并导出进度。',tool:'inspect_event',sample:'施工点位：P01舞台、P02主背景屏、P03左侧观众席、P04右侧观众席、P05签到台、P06导视。当前验收P02主背景屏。请对比效果图与现场照片，指出明显不符或缺项。',foot:'照片仅用于本次分析和项目本机记录，需人工确认施工结果，不作为安全认证。'},
+  28:{title:'施工进度与现场验收智能体',subtitle:'输入施工要求及设计效果图、现场照片，识别可见差异，人工确认记录并导出进度。',tool:'inspect_event',sample:'施工点位：P01舞台、P02主背景屏、P03左侧观众席、P04右侧观众席、P05签到台、P06导视。当前验收P02主背景屏。请对比效果图与现场照片，指出明显不符或缺项。',foot:'照片仅用于本次分析和项目本机记录，需人工确认施工结果，不作为安全认证。'},
   29:{title:'印刷生产智能体',subtitle:'从文字或尺寸表图片生成印刷规格、检查分辨率，批量生成带裁切线和出血的 PDF。',tool:'prepare_print_order',sample:'批量制作十个活动印刷品：PR-01 CHECK IN 200×100mm PVC；PR-02 MAIN STAGE 300×200mm 泡沫板；PR-03 DIRECTION 420×297mm Vinyl；PR-04 WELCOME 600×400mm Paper；PR-05 EVENT MAP 800×600mm Fabric；PR-06 VIP PASS 200×100mm PVC；PR-07 GUEST SERVICE 300×200mm 泡沫板；PR-08 EXHIBITION 420×297mm Vinyl；PR-09 PHOTO WALL 600×400mm Paper；PR-10 THANK YOU 800×600mm Fabric。全部四边出血3mm。',foot:'用户设计稿及尺寸表须确认，位图低于300 DPI时拒绝输出。矢量稿无像素分辨率限制。'}
 }[order];
-let images={},jsonInput=null,quoteResult=null,inspectProject=null,inspection=null,specs=[],art=null;
+let images={},jsonInput=null,quoteResult=null,inspectProject=null,inspection=null,specs=[],art=null,loadInspectionSample=null;
 const esc=v=>String(v??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const yuan=n=>(n/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const states={complete:'已完成',mismatch:'不符',missing:'缺项',pending:'待复核'};
@@ -21,7 +21,7 @@ function fileInput(key,title,option=''){
  return '<div class="asset-input"><label>'+esc(title)+'<input id="'+key+'" type="file" accept="image/png,image/jpeg,image/webp" '+option+'></label><img id="'+key+'-preview" hidden alt="'+esc(title)+'"></div>';
 }
 if(order===27)$('inputs').innerHTML=fileInput('image','报价表 / 价目表照片（可选）')+'<div class="asset-input"><label>原始清单与待核报价 JSON<input id="json" type="file" accept=".json"></label><small>上传结构化清单可直接精确核算。也可直接使用自然语言。</small></div>';
-if(order===28)$('inputs').innerHTML=fileInput('reference','1. 设计效果参考图')+fileInput('photo','2. 现场照片','capture="environment"')+'<div class="asset-input"><label>已有项目 JSON（可选）<input id="json" type="file" accept=".json"></label><small>未导入时，模型从提示词提取施工点位清单。</small><label>当前点位<select id="point-id"><option value="">按提示词识别</option></select></label></div>';
+if(order===28)$('inputs').innerHTML=fileInput('reference','1. 设计效果参考图')+fileInput('photo','2. 现场照片','capture="environment"')+'<div class="asset-input"><label>已有项目 JSON（可选）<input id="json" type="file" accept=".json"></label><small>未导入时，模型从提示词提取施工点位清单。</small><label>当前点位<select id="point-id"><option value="">按提示词识别</option></select></label><label>对比方式<select id="comparison-mode"><option value="semantic">效果图 ↔ 现场照片</option><option value="pixel">同角度同类图片（附像素差异）</option></select></label></div>';
 if(order===29)$('inputs').innerHTML=fileInput('image','尺寸表照片（可选）')+'<div class="asset-input"><label>尺寸表 JSON（可选）<input id="json" type="file" accept=".json"></label><small>实际图片设计稿在生成规格后逐项附加（JPEG/PNG/WebP）。</small></div>';
 if(order===27||order===29){
   const box=$('image').closest('.asset-input');
@@ -33,6 +33,21 @@ if(order===27||order===29){
     status('已加载精确表格图片示例');
   }catch(e){status(e.message,true)}};
   box.append(button);
+}
+if(order===28){
+  const box=document.createElement('div');box.className='asset-input';
+  box.innerHTML='<label>现场测试素材（AI 模拟摄影）</label><div class="row-actions"><button type="button" data-scene-case="positive">正向 · 正常安装</button><button type="button" data-scene-case="screen">负向 · 背景屏缺失</button><button type="button" data-scene-case="seats">负向 · 右侧座位缺失</button></div><small>参考图为设计渲染；第二张为独立摄影式模拟现场图。选用效果图与现场照片的语义对比方式。</small><div class="row-actions"><a href="/demo-assets/inspection-design-render.jpg" target="_blank">设计阶段三维效果图</a><a href="/demo-assets/inspection-design-concept.jpg" target="_blank">写实概念效果图</a></div>';
+  $('inputs').append(box);
+  loadInspectionSample=async caseKey=>{
+    inspectProject=null; $('point-id').replaceChildren(new Option('按提示词识别',''));$('comparison-mode').value='semantic';
+    const point=caseKey==='seats'?'P04右侧观众席':'P02主背景屏';
+    $('prompt').value='施工点位：P01舞台、P02主背景屏、P03左侧观众席、P04右侧观众席、P05签到台、P06导视。当前验收'+point+'，请比较设计效果图和模拟现场照片，忽略渲染与摄影风格差异，判断该物料是否存在及安装位置是否一致。无法确认的情况列为待复核。';
+    const filenames={positive:'inspection-photo-positive.jpg',screen:'inspection-photo-missing-screen.jpg',seats:'inspection-photo-missing-seats.jpg'};
+    displayImage('reference',await fetchImage('/demo-assets/inspection-design-render.jpg'));
+    displayImage('photo',await fetchImage('/demo-assets/'+filenames[caseKey]));
+    status('已准备设计效果图及'+(caseKey==='positive'?'正向':'负向')+'摄影式模拟现场图');
+  }
+  for(const button of box.querySelectorAll('[data-scene-case]'))button.onclick=()=>loadInspectionSample(button.dataset.sceneCase).catch(e=>status(e.message,true));
 }
 function readData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('无法读取文件'));r.readAsDataURL(file)})}
 async function imageData(file){
@@ -55,7 +70,7 @@ function setPointOptions(){if(!inspectProject)return;const el=$('point-id'),prev
 async function fetchImage(path){const r=await fetch(path);return readData(await r.blob())}
 $('sample').onclick=async()=>{
  try {$('prompt').value=config.sample;jsonInput=null;
- if(order===28){inspectProject=null;$('point-id').replaceChildren(new Option('按提示词识别',''));displayImage('reference',await fetchImage('/demo-assets/inspection-reference.png'));displayImage('photo',await fetchImage('/demo-assets/inspection-mismatch.png'))}
+ if(order===28)await loadInspectionSample('screen');
  status('已加载示例，点击运行智能体');
  }catch(e){status(e.message,true)}
 };
@@ -85,7 +100,7 @@ function showInspection(r){
  inspection=r;inspectProject=r.project;setPointOptions();$('point-id').value=r.pointId;
  const p=inspectionReport(inspectProject),difference=r.difference;
  show('<section><h2>AI 现场对比 · '+esc(r.pointId)+'</h2><div class="result-grid"><figure><img src="'+esc(images.reference)+'" alt="设计参考图"><figcaption>设计参考图</figcaption></figure><figure><img src="'+esc(images.photo)+'" alt="现场照片"><figcaption>现场照片</figcaption></figure></div>'+
- metrics([['AI 建议',states[r.suggestion]],...(difference?[['色彩差异',Math.round(difference.difference*100)+'%'],['空间差异',Math.round(difference.spatial*100)+'%'],['局部变化密度',Math.round((difference.localRegion||0)*100)+'%']]:[])])+'<details><summary>查看模型原始图片观察</summary><p style="white-space:pre-wrap">'+esc(r.imageObservation||'')+'</p></details><ul>'+[...(r.observations||[]),...(r.uncertainties||[])].map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul><div class="row-actions"><label>确认验收状态 <select id="review">'+Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(k===r.suggestion?'selected':'')+'>'+v+'</option>').join('')+'</select></label><button class="primary" id="confirm">人工确认并记录</button></div><textarea class="notes-input" id="review-notes" placeholder="备注（可选）"></textarea></section><section><div class="heading"><h2>施工进度</h2><button id="download">下载进度表</button></div>'+metrics([['总点位',p.total],['已完成',p.complete],['不符',p.mismatch],['缺项',p.missing],['待复核',p.pending]])+table(['编号','物料','状态','备注'],p.rows.map(x=>[x.id,x.name,states[x.review],x.notes]))+'</section>');
+ metrics([['AI 建议',states[r.suggestion]],...(difference&&r.comparisonMode==='pixel'?[['色彩差异',Math.round(difference.difference*100)+'%'],['空间差异',Math.round(difference.spatial*100)+'%'],['局部变化密度',Math.round((difference.localRegion||0)*100)+'%']]:[])])+'<details><summary>查看模型原始图片观察</summary><p style="white-space:pre-wrap">'+esc(r.imageObservation||'')+'</p></details><ul>'+[...(r.observations||[]),...(r.uncertainties||[])].map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul><div class="row-actions"><label>确认验收状态 <select id="review">'+Object.entries(states).map(([k,v])=>'<option value="'+k+'" '+(k===r.suggestion?'selected':'')+'>'+v+'</option>').join('')+'</select></label><button class="primary" id="confirm">人工确认并记录</button></div><textarea class="notes-input" id="review-notes" placeholder="备注（可选）"></textarea></section><section><div class="heading"><h2>施工进度</h2><button id="download">下载进度表</button></div>'+metrics([['总点位',p.total],['已完成',p.complete],['不符',p.mismatch],['缺项',p.missing],['待复核',p.pending]])+table(['编号','物料','状态','备注'],p.rows.map(x=>[x.id,x.name,states[x.review],x.notes]))+'</section>');
  $('confirm').onclick=()=>{try{const review=$('review').value,notes=$('review-notes').value;inspectProject=recordInspection(inspectProject,{pointId:r.pointId,photo:images.photo,review,notes,confirmed:true});showInspection({...r,project:inspectProject,suggestion:review});status('已确认记录；可选择下一点位并上传新照片。')}catch(e){status(e.message,true)}};
  $('download').onclick=()=>download('施工进度表.json',JSON.stringify(inspectionReport(inspectProject),null,2),'application/json');
 }
@@ -118,7 +133,7 @@ $('form').onsubmit=async e=>{
  try{
   const prompt=$('prompt').value;
   if(order===27)showQuote(await call('quote_event',{prompt,...(images.image?{image:images.image}:{}),...(jsonInput?{input:jsonInput}:{})}));
-  if(order===28){if(!images.reference||!images.photo)throw Error('请提供参考图及现场照片');const response=await call('inspect_event',{prompt,reference:images.reference,photo:images.photo,referenceRgba:await pixels(images.reference),photoRgba:await pixels(images.photo),...(inspectProject?{project:{...inspectProject,checks:{}},pointId:$('point-id').value}:{})});if(inspectProject)response.project.checks=inspectProject.checks||{};showInspection(response)}
+  if(order===28){if(!images.reference||!images.photo)throw Error('请提供参考图及现场照片');const response=await call('inspect_event',{prompt,reference:images.reference,photo:images.photo,...($('comparison-mode').value==='pixel'?{referenceRgba:await pixels(images.reference),photoRgba:await pixels(images.photo)}:{}),comparisonMode:$('comparison-mode').value,...(inspectProject?{project:{...inspectProject,checks:{}},pointId:$('point-id').value}:{})});if(inspectProject)response.project.checks=inspectProject.checks||{};showInspection(response)}
   if(order===29)showPrint(await call('prepare_print_order',{prompt,...(images.image?{image:images.image}:{}),...(jsonInput?{specs:jsonInput.specs||jsonInput}:{})}));
   status('实际结果已生成');
  }catch(e){status(e.message,true)}finally{$('run').disabled=false}

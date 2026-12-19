@@ -68,7 +68,7 @@ $('import-project').onchange=async()=>{
   catch(e){message('status','导入失败：'+e.message,true)}
 };
 $('apply-prices').onclick=()=>{if(!project){message('status','价表将用于下次生成');return}const next={...project,prices:prices()};try{quote(next);project=next;draw();message('status','已根据当前价格表重新计算报价')}catch(e){message('status',e.message,true)}};
-function setProject(p){project=canonical(p);selected=project.points[0]?.id||'';imageResult=null;syncPrices(project);$('ai-figure').hidden=true;message('image-status','');$('result').hidden=false;draw();$('result').scrollIntoView({behavior:'smooth',block:'start'})}
+function setProject(p){project=canonical(p);selected=project.points[0]?.id||'';imageResult=null;syncPrices(project);$('ai-figure').hidden=true;$('plan-reference-figure').hidden=true;$('reference-status').textContent='当前左侧平面点位图';message('image-status','');$('result').hidden=false;draw();$('result').scrollIntoView({behavior:'smooth',block:'start'})}
 function node(tag,attrs,text){
   const el=document.createElementNS(ns,tag);
   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
@@ -126,6 +126,7 @@ function apply(next){
   const err=validateLayout(next);
   if(err.length){message('edit-status',err.join('；')+'，已保留原位置',true);drawPlan(project);return false}
   next.revision=(project.revision||1)+1;project=next;draw();message('edit-status','已更新点位、动线、物料和报价。旧 AI 效果图可重新生成。');
+  $('reference-status').textContent='最新左侧点位图（版本 '+project.revision+'）';
   if(imageResult)message('image-status','设计已变更，当前 AI 效果图为旧版本。请重新生成。',true);
   return true;
 }
@@ -161,14 +162,42 @@ $('plan').onpointerup=e=>{
   apply(next);
 };
 $('plan').onpointercancel=()=>{drag=null;drawPlan(project)};
-async function renderAI(current=generation){
-  if(!project)return;
-  const snapshot=structuredClone(project),revision=snapshot.revision;$('rerender').disabled=true;message('image-status','图片模型正在生成效果图…');
+async function capturePlan(){
+  const original=$('plan'),clone=original.cloneNode(true),box=original.viewBox.baseVal;
+  const width=Math.round(1200*box.width/Math.max(box.width,box.height));
+  const height=Math.round(1200*box.height/Math.max(box.width,box.height));
+  clone.setAttribute('width',String(width));clone.setAttribute('height',String(height));
+  const svg=new XMLSerializer().serializeToString(clone);
+  const uri=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
   try{
-    const result=await call('generate_effect_image',{project:snapshot});
+    const img=new Image();img.src=uri;await img.decode();
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#f4f7fc';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+    return canvas.toDataURL('image/png');
+  }finally{URL.revokeObjectURL(uri)}
+}
+$('effect-prompt').oninput=()=>{
+  if(imageResult)message('image-status','效果图提示词已修改，请重新生成。',true);
+};
+async function renderAI(current=generation){
+  if(!project||$('rerender').disabled)return;
+  if(drag){message('image-status','请先结束点位拖动。',true);return}
+  const snapshot=structuredClone(project),revision=snapshot.revision,prompt=$('effect-prompt').value.trim();
+  if(!prompt){message('image-status','请输入效果图提示词。',true);return}
+  $('rerender').disabled=true;message('image-status','正在读取当前点位图并生成最终效果图…');
+  try{
+    // Snapshot the actual left-hand SVG before the asynchronous model call.
+    const referenceImage=await capturePlan();
     if(current!==generation)return;
+    $('plan-reference-preview').src=referenceImage;
+    $('plan-reference-figure').hidden=false;
+    $('plan-reference-caption').textContent='本次提交给图片模型的平面点位图 · 版本 '+revision;
+    const result=await call('generate_effect_image',{project:snapshot,prompt,referenceImage});
+    if(current!==generation)return;
+    if(result.referenceUrl){$('plan-reference-preview').src=result.referenceUrl;$('plan-reference-caption').textContent='本次模型实际引用的同源平面图 · 版本 '+revision;}
     imageResult=result;$('ai-image').src=result.image;$('ai-original').href=result.image;$('ai-figure').hidden=false;
-    message('image-status',project.revision===revision?'AI 效果示意已生成':'该图对应之前的设计版本，请重新生成。',project.revision!==revision);
+    const currentImage=project.revision===revision&&$('effect-prompt').value.trim()===prompt;
+    message('image-status',currentImage?'图生图效果已生成 · 已引用当前平面点位图':'该图对应之前的设计版本或提示词，请重新生成。',!currentImage);
   }catch(e){if(current===generation)message('image-status','AI 效果图生成失败：'+e.message+'。精确三维示意仍可查看。',true)}
   finally{$('rerender').disabled=false}
 }
