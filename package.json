@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env server.mjs",
     "test": "node --test test/*.test.mjs",
-    "build": "node --check public/core.mjs && node --check public/app.mjs && node --check api/mcp.mjs && esbuild src/scene3d.mjs --bundle --format=esm --minify --outfile=public/scene3d.bundle.mjs"
+    "build": "node --check public/core.mjs && node --check public/app.mjs && node --check api/mcp.mjs && esbuild src/scene3d.mjs --bundle --format=esm --minify --outfile=public/scene3d.bundle.mjs && esbuild src/quote-xlsx.mjs --bundle --platform=browser --format=esm --minify --outfile=public/quote-xlsx.bundle.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "exceljs": "^4.4.0",
     "three": "0.179.1"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 import {askJson,askVision,makeAiImage,imageInput} from './model-client.mjs';
-import {calculateOrderQuote,inspectionProject,inspectionReport} from '../public/order-agents-core.mjs';
+import {calculateOrderQuote,normalizeQuoteInput,inspectionProject,inspectionReport} from '../public/order-agents-core.mjs';
 import {imageFeatures,compareImages,recordInspection} from '../public/inspection.mjs';
 import {printBatch} from '../public/print-batch.mjs';
 import {makePDF} from '../public/print.mjs';
@@ -10,13 +10,14 @@ function promptInput(prompt){
   return prompt;
 }
 const quoteSystem='你是活动报价信息提取员。只输出 JSON，绝不自行计算报价合计。提取用户提供的原始点位清单、单价及待核报价；尺寸统一整数毫米，金额统一整数分，税率基点（6%=600）。原始清单权威，不得用待核报价覆盖原始值。㎡按宽×高×件数计算，件按count。缺少关键数据请写 null，不能猜测。格式 {"name":"报价名称","tax":600,"lines":[{"id":"P01","name":"舞台","material":"钢架","unit":"㎡","width":3000,"depth":2000,"count":1,"price":18000}],"candidate":{"rows":[{"id":"P01","quantity":5,"price":18000,"amount":90000}],"tax":5400,"total":95400,"upper":"原文大写"},"notes":["待确认事项"]}。若没有待核报价，candidate:null。待核字段未给出则省略，不可假设。单价单位为分。';
-export async function quoteAgent({prompt,image,input}){
+export async function quoteAgent({prompt,image,input,priceTable,candidate}){
   let parsed=input;
   if(!parsed){
     const text=promptInput(prompt);
     const observation=image?await askVision('请精确转录图片中的报价表、物料编号、名称、规格、单位、数量、价格、税率及金额，保留原始值，不推算或填写无法识别的值。',[image]):'';
-    parsed=await askJson(quoteSystem,text+(observation?'\n图片表格转录：'+observation:''));
+    parsed=await askJson(quoteSystem,text+(observation?'\n图片表格转录：'+observation:'')+(priceTable?'\n用户提供的权威价格表（单价为分）：'+JSON.stringify(priceTable):''));
   }
+  parsed=normalizeQuoteInput(input?{...parsed,strictAudit:true}:parsed,priceTable,candidate);
   const result=calculateOrderQuote(parsed);
   return {order:27,...result,notes:parsed.notes||[]};
 }

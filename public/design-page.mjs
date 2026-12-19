@@ -3,6 +3,7 @@ import {validateLayout,previewGeometry,label,palette,generateLayout} from './lay
 import {flowRoute} from './flow-route.mjs';
 import {drawEventEffect} from './event-effect.mjs';
 import {requestEffectImage} from './effect-image-client.mjs';
+import {customerDocument} from './design-export.mjs';
 
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 let project=null, selected='', imageData='', imageResult=null, generation=0, drag=null;
@@ -213,3 +214,26 @@ if(location.hash.startsWith('#project=')){
   try{const p=JSON.parse(decodeURIComponent(location.hash.slice(9)));if(validateLayout(p).length)throw Error('无效项目');setProject(p);history.replaceState(null,'',location.pathname)}
   catch(e){message('status','无法读取链接中的项目',true)}
 }
+
+async function exportCustomer(print=false){
+  const preview=print?window.open('','_blank'):null;
+  if(print&&!preview){message('status','浏览器拦截了打印窗口，请允许弹窗。',true);return}
+  try{
+    const snapshot=structuredClone(project),geometry=new XMLSerializer().serializeToString($('effect'));
+    const currentImage=imageResult?.revision===snapshot.revision&&imageResult.prompt===$('effect-prompt').value.trim()?imageResult.image:null;
+    const plan=await capturePlan();
+    let effect='',effectNote='';
+    if(currentImage){
+      effect=currentImage;effectNote='AI 活动效果示意';
+      if(!effect.startsWith('data:')){
+        try{let response;try{response=await fetch(effect);if(!response.ok)throw Error('图片下载失败')}catch{response=await fetch('/api/effect-asset',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:effect})})}if(!response.ok)throw Error('图片下载失败');const blob=await response.blob();effect=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}
+        catch{effectNote+=' · 在线图片，需要网络连接'}
+      }
+    }
+    const html=customerDocument({project:snapshot,plan,geometry,effect,effectNote});
+    if(preview){preview.document.open();preview.document.write(html);preview.document.close();message('status','客户方案已打开，可点击打印 / 保存 PDF。')}
+    else{download(snapshot.name+'-客户方案.html',html,'text/html;charset=utf-8');message('status',effect&&!effect.startsWith('data:')?'客户方案已下载，效果图需联网加载。':'客户方案已下载，包含当前平面图、三维示意、清单与报价'+(effect?'及AI效果图。':'。'))}
+  }catch(e){preview?.close();message('status','方案导出失败：'+e.message,true)}
+}
+$('export-customer').onclick=()=>exportCustomer();
+$('print-customer').onclick=()=>exportCustomer(true);

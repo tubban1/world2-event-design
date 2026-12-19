@@ -6,3 +6,4 @@ node_modules/
 *.log
 
 public/scene3d.bundle.mjs
+public/quote-xlsx.bundle.mjs
